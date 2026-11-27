@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   font-family="Inter Display, Inter, sans-serif"
+   version="1.1"
+   id="svg2"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <rect
+     width="512"
+     height="512"
+     rx="112"
+     fill="#ff5a36"
+     id="rect1" />
+  <path
+     d="M256 96 C356 96 428 160 428 246 C428 332 356 396 256 396 C232 396 210 393 190 386 L118 420 L136 352 C104 324 84 288 84 246 C84 160 156 96 256 96 Z"
+     fill="#ffffff"
+     id="path1" />
+  <rect
+     x="196"
+     y="160"
+     width="46"
+     height="176"
+     rx="10"
+     fill="#2b1a4a"
+     id="rect2" />
+  <path
+     d="M254 262 L310 196 L360 196 L300 262 L364 336 L312 336 Z"
+     fill="#2b1a4a"
+     id="path2" />
+</svg>
