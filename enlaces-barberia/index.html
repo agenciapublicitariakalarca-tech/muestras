@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Filo · Todos nuestros enlaces</title>
+<!-- MUESTRA: negocio inventado, para enseñar cómo queda una página de enlaces con QR. -->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter", system-ui, sans-serif; color:#f4f1ea; min-height:100vh;
+         background:radial-gradient(circle at 20% 0%, #3a2a1a 0%, transparent 45%), radial-gradient(circle at 100% 30%, #1f2b2a 0%, transparent 40%), #121212; }
+  .caja { max-width:440px; margin:auto; padding:40px 20px 30px; text-align:center; }
+  .logo { width:118px; height:118px; margin:auto; border-radius:50%; display:grid; place-items:center; font-size:54px;
+          background:#1c1c1c; box-shadow:0 0 0 4px #121212, 0 0 0 7px #c8a96a, 0 10px 30px rgba(200,169,106,.25); }
+  h1 { margin-top:22px; font-size:28px; letter-spacing:-.4px; } h1 span { color:#c8a96a; }
+  .lema { color:#b9b3a7; margin-top:8px; font-size:15px; line-height:1.45; }
+  .estado { display:inline-block; margin-top:14px; font-size:12px; font-weight:800; letter-spacing:1px; color:#7ee2a8;
+            border:1px solid #2f6b4b; background:#16271e; padding:6px 12px; border-radius:99px; }
+  .enlaces { margin-top:26px; display:flex; flex-direction:column; gap:12px; }
+  a.e { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; text-align:left;
+        background:#1b1b1b; border:1px solid #2b2b2b; border-radius:16px; padding:14px 16px; }
+  a.e.prin { background:#c8a96a; color:#16120b; border-color:#c8a96a; }
+  .ico { flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:22px; background:#262626; }
+  a.e.prin .ico { background:#16120b22; }
+  .tx b { display:block; font-size:16px; } .tx small { color:#a7a194; font-size:13px; } a.e.prin small { color:#3b3122; }
+  .fl { margin-left:auto; opacity:.6; font-size:20px; }
+  .precios { margin-top:22px; background:#1b1b1b; border:1px solid #2b2b2b; border-radius:16px; padding:16px; text-align:left; }
+  .precios h2 { font-size:15px; color:#c8a96a; margin-bottom:8px; letter-spacing:.5px; }
+  .fila { display:flex; justify-content:space-between; font-size:14.5px; padding:6px 0; border-bottom:1px dashed #2f2f2f; }
+  .fila:last-child { border:0; }
+  footer { margin-top:26px; color:#77716a; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="logo">💈</div>
+  <h1>Barbería <span>Filo</span></h1>
+  <p class="lema">Cortes, barba y diseño · Con cita o por orden de llegada</p>
+  <span class="estado">● ABIERTO HOY · 9:00 A. M. – 8:00 P. M.</span>
+
+  <div class="enlaces">
+    <a class="e prin" href="#"><div class="ico">📅</div><div class="tx"><b>Agenda tu cita</b><small>Por WhatsApp, sin esperar turno</small></div><span class="fl">›</span></a>
+    <a class="e" href="#"><div class="ico">📸</div><div class="tx"><b>Instagram</b><small>Cortes de la semana</small></div><span class="fl">›</span></a>
+    <a class="e" href="#"><div class="ico">🎵</div><div class="tx"><b>TikTok</b><small>Videos del antes y el después</small></div><span class="fl">›</span></a>
+    <a class="e" href="#"><div class="ico">📍</div><div class="tx"><b>Cómo llegar</b><small>Abrir en Google Maps</small></div><span class="fl">›</span></a>
+    <a class="e" href="#"><div class="ico">⭐</div><div class="tx"><b>Déjanos tu reseña</b><small>Nos ayuda muchísimo</small></div><span class="fl">›</span></a>
+  </div>
+
+  <div class="precios">
+    <h2>PRECIOS</h2>
+    <div class="fila"><span>Corte clásico</span><b>$15.000</b></div>
+    <div class="fila"><span>Corte + barba</span><b>$22.000</b></div>
+    <div class="fila"><span>Diseño o líneas</span><b>$5.000</b></div>
+    <div class="fila"><span>Corte niño</span><b>$12.000</b></div>
+  </div>
+
+  <footer>Página de muestra: negocio ficticio · Hecha por Kalarca</footer>
+</div>
+</body>
+</html>
