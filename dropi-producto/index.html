@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licuadora portátil Brisa</title>
+<!-- MUESTRA de Kalarca: tienda y producto inventados, para enseñar una página de producto contraentrega. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+  /* Look único (un solo tema): fresco de batido, menta y mandarina, con mucho blanco para que mande el producto. */
+  :root {
+    --blanco: #ffffff; --nube: #f3f8f7; --menta: #2bb39a; --menta-o: #137a67; --mandarina: #ff7a1a; --tinta: #14211f; --tenue: #5b6b68; --linea: #dfe9e7;
+    --display: "Sora", "Segoe UI", system-ui, sans-serif; --texto: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--blanco); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.5; padding-bottom: 90px; }
+  .g { max-width: 560px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .kalarca { background: var(--tinta); color: #cfe0dc; font-size: 12.5px; }
+  .kalarca .g { display: flex; justify-content: space-between; gap: 10px; padding-block: 7px; }
+  .kalarca a { color: #7fe3cf; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .aviso { background: var(--mandarina); color: #fff; text-align: center; font-weight: 700; font-size: 14px; padding: 8px 12px; }
+
+  .hero { background: radial-gradient(circle at 70% 30%, #d9f5ee, var(--nube) 60%); }
+  .hero .g { padding-block: 22px 26px; display: grid; gap: 14px; }
+  .tienda { font: 800 15px var(--display); letter-spacing: 1px; color: var(--menta-o); }
+  h1 { margin: 0; font: 800 34px/1.08 var(--display); letter-spacing: -1px; text-wrap: balance; }
+  .producto { display: grid; place-items: center; padding-block: 6px; }
+  .producto svg { width: min(62vw, 250px); height: auto; }
+  .estrellas { font-size: 14px; color: var(--tenue); } .estrellas b { color: #f2a900; letter-spacing: 1px; }
+  .precio { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .precio b { font: 800 34px var(--display); color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .precio s { color: var(--tenue); } .precio span { background: #ffe6d3; color: #b34d00; font-weight: 700; font-size: 13px; padding: 3px 8px; border-radius: 6px; }
+  .garant { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .garant div { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 10px; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+  .garant small { display: block; font-weight: 400; color: var(--tenue); margin-top: 2px; }
+  .btn { display: block; width: 100%; text-align: center; text-decoration: none; border: 0; cursor: pointer; font: 800 17px var(--display);
+         background: var(--mandarina); color: #fff; padding: 16px; border-radius: 14px; box-shadow: 0 8px 20px rgba(255,122,26,.3); }
+  .btn small { display: block; font: 500 13px var(--texto); opacity: .9; }
+
+  section .g { padding-block: 26px; display: grid; gap: 14px; }
+  h2 { margin: 0; font: 800 24px/1.15 var(--display); letter-spacing: -.5px; }
+  .beneficios { display: grid; gap: 10px; }
+  .beneficio { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: start; }
+  .beneficio i { width: 48px; height: 48px; border-radius: 14px; background: var(--nube); display: grid; place-items: center; font-style: normal; font: 800 15px var(--display); color: var(--menta-o); }
+  .beneficio b { display: block; } .beneficio span { color: var(--tenue); font-size: 14.5px; }
+  .gris { background: var(--nube); }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; counter-reset: p; }
+  .pasos div { background: var(--blanco); border-radius: 12px; padding: 12px 10px; font-size: 13.5px; text-align: center; counter-increment: p; }
+  .pasos div::before { content: counter(p); display: grid; place-items: center; width: 28px; height: 28px; margin: 0 auto 6px; border-radius: 50%; background: var(--menta); color: #fff; font: 800 14px var(--display); }
+  .resena { border: 1px solid var(--linea); border-radius: 14px; padding: 14px; font-size: 14.5px; }
+  .resena b { color: #f2a900; } .resena small { display: block; color: var(--tenue); margin-top: 6px; }
+  details { border-bottom: 1px solid var(--linea); padding-block: 12px; }
+  summary { font-weight: 700; cursor: pointer; } details p { margin: 8px 0 0; color: var(--tenue); }
+
+  form { display: grid; gap: 10px; background: var(--blanco); border: 2px solid var(--menta); border-radius: 18px; padding: 18px; }
+  label { display: grid; gap: 4px; font-size: 13.5px; font-weight: 700; }
+  input, select { font: 400 16px var(--texto); padding: 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--blanco); color: var(--tinta); }
+  input:focus-visible, select:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--menta); outline-offset: 2px; }
+  .total { display: flex; justify-content: space-between; font-weight: 700; padding-top: 6px; border-top: 1px dashed var(--linea); font-variant-numeric: tabular-nums; }
+  .listo { background: #e3f7f1; border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+  .listo a { color: var(--menta-o); font-weight: 700; }
+  .fijo { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--linea); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 5; }
+  .fijo .g { padding-block: 10px; }
+  footer { text-align: center; color: var(--tenue); font-size: 12.5px; padding-block: 10px 20px; }
+</style>
+</head>
+<body>
+<div class="kalarca"><div class="g"><span>Muestra hecha por Kalarca · tienda inventada</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Quiero una así →</a></div></div>
+<div class="aviso">🚚 Envío gratis y pagas al recibir en toda Colombia</div>
+
+<div class="hero"><div class="g">
+  <div class="tienda">TIENDA NATURA CASA</div>
+  <h1>Tu batido listo en 30 segundos, donde estés</h1>
+  <div class="producto" aria-hidden="true">
+    <svg viewBox="0 0 200 300"><defs><linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#bff0e4" stop-opacity=".9"/><stop offset="1" stop-color="#e9fbf6" stop-opacity=".7"/></linearGradient>
+      <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a52"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+      <rect x="70" y="18" width="60" height="26" rx="10" fill="#14211f"/><rect x="92" y="6" width="16" height="16" rx="6" fill="#14211f"/>
+      <path d="M58 44 H142 L134 212 H66 Z" fill="url(#v)" stroke="#9ad9ca" stroke-width="3"/>
+      <path d="M64 120 H136 L134 212 H66 Z" fill="url(#b)" opacity=".85"/>
+      <circle cx="84" cy="150" r="5" fill="#fff" opacity=".6"/><circle cx="112" cy="176" r="4" fill="#fff" opacity=".5"/><circle cx="98" cy="134" r="3" fill="#fff" opacity=".6"/>
+      <path d="M80 200 l20 -10 l20 10 l-20 6 z" fill="#d7dedc"/>
+      <rect x="60" y="212" width="80" height="62" rx="14" fill="#2bb39a"/><circle cx="100" cy="244" r="10" fill="#fff"/><circle cx="100" cy="244" r="5" fill="#2bb39a"/>
+      <rect x="84" y="262" width="32" height="5" rx="2.5" fill="#137a67"/>
+    </svg>
+  </div>
+  <div class="estrellas"><b>★★★★★</b> 4,8 · 1.240 opiniones de ejemplo</div>
+  <div class="precio"><b>$89.900</b><s>$129.900</s><span>-31 % solo esta semana</span></div>
+  <div class="garant"><div>Pagas al recibir<small>sin tarjeta</small></div><div>Envío gratis<small>3 a 5 días</small></div><div>Garantía<small>30 días</small></div></div>
+  <a class="btn" href="#pedir">Pedir ahora y pagar al recibir<small>Quedan 14 en bodega</small></a>
+</div></div>
+
+<section><div class="g">
+  <h2>Por qué la vas a usar todos los días</h2>
+  <div class="beneficios">
+    <div class="beneficio"><i>6</i><div><b>6 cuchillas de acero</b><span>Hielo, fruta congelada y avena sin grumos.</span></div></div>
+    <div class="beneficio"><i>USB</i><div><b>Carga por USB-C</b><span>Unos 15 batidos con una carga. Úsala en el trabajo, el gimnasio o la finca.</span></div></div>
+    <div class="beneficio"><i>500</i><div><b>500 ml y libre de BPA</b><span>Licúas y tomas en el mismo vaso. Menos loza para lavar.</span></div></div>
+    <div class="beneficio"><i>🔒</i><div><b>Seguro de doble traba</b><span>Solo funciona bien cerrada. Tranquilidad si hay niños.</span></div></div>
+  </div>
+</div></section>
+
+<section class="gris"><div class="g">
+  <h2>Así de fácil es pedir</h2>
+  <div class="pasos"><div>Llenas tus datos abajo</div><div>Te escribimos por WhatsApp para confirmar</div><div>La recibes y pagas en efectivo</div></div>
+</div></section>
+
+<section><div class="g">
+  <h2>Lo que dicen quienes la compraron</h2>
+  <div class="resena"><b>★★★★★</b> La uso todas las mañanas para el batido de avena. Llegó en 3 días y pagué al recibir.<small>Opinión de ejemplo · Medellín</small></div>
+  <div class="resena"><b>★★★★★</b> Me la llevo al trabajo y la cargo con el cable del celular. Muy práctica.<small>Opinión de ejemplo · Cali</small></div>
+</div></section>
+
+<section class="gris" id="pedir"><div class="g">
+  <h2>Haz tu pedido · pagas al recibir</h2>
+  <form id="f" novalidate>
+    <label for="nom">Nombre y apellido<input id="nom" required autocomplete="name" placeholder="Laura Gómez"></label>
+    <label for="cel">Celular (WhatsApp)<input id="cel" required inputmode="numeric" placeholder="300 123 4567"></label>
+    <label for="ciu">Ciudad<input id="ciu" required placeholder="Bucaramanga"></label>
+    <label for="dir">Dirección completa<input id="dir" required placeholder="Calle 45 # 27-10, barrio Cabecera"></label>
+    <label for="can">Cantidad<select id="can"><option value="1">1 licuadora · $89.900</option><option value="2">2 licuadoras · $159.900 (ahorras $19.900)</option></select></label>
+    <div class="total"><span>Total a pagar al recibir</span><span id="tot">$89.900</span></div>
+    <button class="btn" type="submit">Confirmar pedido</button>
+  </form>
+  <div class="listo" id="listo" hidden>
+    <b>¡Pedido recibido, <span id="quien"></span>! 🎉</b>
+    <span>En unos minutos te escribimos por WhatsApp para confirmar tu dirección. Así tu pedido sale hoy mismo.</span>
+    <span>En la tienda real, aquí arranca el bot de confirmación. <a href="../dropi-confirmacion/">Mira cómo funciona →</a></span>
+  </div>
+</div></section>
+
+<section><div class="g">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿De verdad pago cuando me llega?</summary><p>Sí. Pagas en efectivo al transportador cuando recibes la licuadora en tu casa.</p></details>
+  <details><summary>¿Cuánto se demora?</summary><p>Entre 3 y 5 días hábiles a ciudades principales; algo más a municipios.</p></details>
+  <details><summary>¿Y si llega dañada?</summary><p>Tienes 30 días de garantía. Nos escribes por WhatsApp con una foto y te la cambiamos.</p></details>
+  <details><summary>¿Sirve para hielo?</summary><p>Sí, con cubos pequeños y algo de líquido. Para granizado, licúa en pulsos cortos.</p></details>
+</div></section>
+
+<footer>Natura Casa · Página de muestra: la tienda, el producto, los precios y las opiniones son inventados.</footer>
+<div class="fijo"><div class="g"><a class="btn" href="#pedir">Pedir y pagar al recibir · $89.900</a></div></div>
+
+<script>
+  const can = document.getElementById("can"), tot = document.getElementById("tot");
+  can.onchange = () => { tot.textContent = can.value === "2" ? "$159.900" : "$89.900"; };
+  document.getElementById("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const nom = document.getElementById("nom");
+    const faltan = [...ev.target.querySelectorAll("input")].filter(i => !i.value.trim());
+    faltan.forEach(i => i.style.borderColor = "#d93025");
+    if (faltan.length) { faltan[0].focus(); return; }
+    document.getElementById("quien").textContent = nom.value.trim().split(" ")[0];
+    ev.target.hidden = true; document.getElementById("listo").hidden = false;
+  });
+</script>
+</body>
+</html>

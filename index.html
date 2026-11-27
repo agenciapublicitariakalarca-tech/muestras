@@ -40,6 +40,9 @@
   .t p { margin: 0; color: var(--tenue); font-size: 14px; }
   .t .toca { font-size: 13.5px; color: var(--tinta); }
   .t .toca::before { content: "Pruébalo: "; font-weight: 600; color: var(--ladera); }
+  h2.sec { grid-column: 1 / -1; margin: 18px 0 0; font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -.5px; }
+  h2.sec span { color: var(--tenue); font-weight: 600; font-size: 20px; }
+  main > .gutter + .gutter { padding-top: 0; }
   footer .gutter { padding-block: 0 34px; color: var(--tenue); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
   footer a { color: var(--ladera); font-weight: 600; text-decoration: none; }
 </style>
@@ -48,7 +51,7 @@
 <header><div class="gutter">
   <a class="marca" href="https://agenciapublicitariakalarca-tech.github.io/"><img src="kalarca.svg" alt=""><b>kalarca</b></a>
   <h1>Ábrelas y tócalas: <em>así quedaría tu negocio.</em></h1>
-  <p>Cuatro ejemplos funcionando. Los negocios son inventados; el tuyo llevaría tu logo, tus productos y tu WhatsApp.</p>
+  <p>Seis ejemplos funcionando. Los negocios son inventados; el tuyo llevaría tu logo, tus productos y tu WhatsApp.</p>
 </div></header>
 
 <main><div class="gutter">
@@ -60,6 +63,13 @@
     <div class="t"><small>Página para tu negocio</small><b>Ferretería La Cumbre</b><p>Precios del día, horario, ubicación y reseñas.</p><span class="toca">mira si está abierta ahora: el horario es real.</span></div></a>
   <a class="card" href="bot-chat/"><div class="pantalla"><img src="bot-chat/captura.png" alt="Bot de pedidos de Pizzería Don Leo"></div>
     <div class="t"><small>Bot de WhatsApp</small><b>Pizzería Don Leo</b><p>Responde, muestra el menú, calcula el total y deja el pedido listo.</p><span class="toca">mira la conversación mientras el bot escribe.</span></div></a>
+</div>
+<div class="gutter"><h2 class="sec">Para dropshippers <span>· contraentrega</span></h2></div>
+<div class="gutter">
+  <a class="card" href="dropi-producto/"><div class="pantalla"><img src="dropi-producto/captura.png" alt="Página de producto de la licuadora Brisa"></div>
+    <div class="t"><small>Página de producto</small><b>Licuadora Brisa</b><p>Oferta, beneficios, opiniones, preguntas y formulario contraentrega.</p><span class="toca">llena el formulario de pedido y mira qué pasa.</span></div></a>
+  <a class="card" href="dropi-confirmacion/"><div class="pantalla"><img src="dropi-confirmacion/captura.png" alt="Bot de confirmación de pedidos"></div>
+    <div class="t"><small>Bot de confirmación</small><b>Confirma antes de despachar</b><p>Confirma dirección, corrige errores y detecta cancelaciones. Con tablero de pedidos.</p><span class="toca">haz de compradora: confirma, cambia la dirección o cancela.</span></div></a>
 </div></main>
 
 <footer><div class="gutter"><span>Muestras de Kalarca · negocios inventados</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Volver a Kalarca →</a></div></footer>

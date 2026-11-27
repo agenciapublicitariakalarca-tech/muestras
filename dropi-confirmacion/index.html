@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bot de confirmación de pedidos</title>
+<!-- MUESTRA de Kalarca: bot que confirma pedidos contraentrega antes del despacho. Tienda y datos inventados. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Layout: a la izquierda el tablero del dropshipper; a la derecha el chat donde tú haces de comprador. En celular, chat primero. */
+  :root {
+    --fondo: #0f1a17; --panel: #16241f; --borde: #23362f; --texto: #e6f1ec; --tenue: #93ada3; --verde: #2bb39a; --naranja: #ff9a3c; --rojo: #ff6b5e;
+    --chat: #ece5dd; --mio: #d9fdd3; --suyo: #ffffff; --tinta: #111b21; --gris: #667781;
+    --f: "Inter Tight", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--f); font-size: 15px; line-height: 1.45; }
+  .kalarca { background: #08110e; color: #b9d3c9; font-size: 12.5px; }
+  .kalarca div { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; gap: 10px; padding: 7px max(16px, env(safe-area-inset-right, 0px)) 7px max(16px, env(safe-area-inset-left, 0px)); }
+  .kalarca a { color: #7fe3cf; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .marco { max-width: 1100px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 22px; }
+  @media (min-width: 860px) { .marco { grid-template-columns: 1fr 400px; align-items: start; } }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.05; font-weight: 800; letter-spacing: -1px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--verde); }
+  .lado { display: grid; gap: 16px; min-width: 0; }
+  .lado > p { margin: 0; color: var(--tenue); max-width: 52ch; }
+  .tablero { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; }
+  .tcab { display: flex; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--borde); font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cifras div { padding: 14px 12px; border-right: 1px solid var(--borde); } .cifras div:last-child { border-right: 0; }
+  .cifras b { display: block; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cifras small { color: var(--tenue); font-size: 12px; }
+  .ok b { color: var(--verde); } .cam b { color: var(--naranja); } .can b { color: var(--rojo); }
+  .lista { border-top: 1px solid var(--borde); }
+  .fila { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 16px; border-top: 1px solid var(--borde); font-size: 13.5px; }
+  .fila:first-child { border-top: 0; } .fila small { color: var(--tenue); grid-column: 1; }
+  .est { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 11.5px var(--mono); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .e-ok { background: rgba(43,179,154,.15); color: var(--verde); } .e-cam { background: rgba(255,154,60,.15); color: var(--naranja); }
+  .e-can { background: rgba(255,107,94,.15); color: var(--rojo); } .e-esp { background: rgba(147,173,163,.15); color: var(--tenue); }
+  .ahorro { background: rgba(43,179,154,.1); border: 1px solid rgba(43,179,154,.35); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .ahorro b { color: var(--verde); }
+
+  .tel { background: var(--chat); color: var(--tinta); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; min-height: 600px; order: -1; }
+  @media (min-width: 860px) { .tel { order: 0; position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); } }
+  .top { display: flex; align-items: center; gap: 12px; background: #1f6f54; color: #fff; padding: 12px 14px; }
+  .av { width: 38px; height: 38px; border-radius: 50%; background: #2bb39a; display: grid; place-items: center; font-weight: 800; }
+  .top b { display: block; font-size: 15px; } .top small { opacity: .85; font-size: 12px; }
+  .yo-soy { background: #fff8d6; color: #5a4a00; font-size: 12.5px; padding: 7px 14px; text-align: center; }
+  .chat { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+  .m { max-width: 86%; padding: 8px 11px 18px; border-radius: 10px; font-size: 14px; line-height: 1.38; position: relative; box-shadow: 0 1px .5px rgba(11,20,26,.13); white-space: pre-line; }
+  .m i { position: absolute; right: 9px; bottom: 3px; font-size: 10.5px; color: var(--gris); font-style: normal; }
+  .yo { align-self: flex-end; background: var(--mio); } .bot { align-self: flex-start; background: var(--suyo); }
+  .escribe { align-self: flex-start; background: var(--suyo); border-radius: 10px; padding: 12px 14px; display: flex; gap: 4px; }
+  .escribe b { width: 7px; height: 7px; border-radius: 50%; background: #9aa6ad; animation: p 1s infinite; }
+  .escribe b:nth-child(2) { animation-delay: .15s; } .escribe b:nth-child(3) { animation-delay: .3s; }
+  @keyframes p { 0%, 60%, 100% { opacity: .3 } 30% { opacity: 1 } }
+  .opciones { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 14px; border-top: 1px solid #d6cfc6; background: #f5f1ec; min-height: 58px; }
+  .opciones button { font: 600 14px var(--f); color: #1f6f54; background: #fff; border: 1px solid #cfe3da; border-radius: 99px; padding: 8px 13px; cursor: pointer; }
+  .opciones button:focus-visible { outline: 3px solid #1f6f54; outline-offset: 2px; }
+  .opciones .otra { color: var(--gris); }
+  @media (prefers-reduced-motion: reduce) { .escribe b { animation: none; opacity: .7; } }
+</style>
+</head>
+<body>
+<div class="kalarca"><div><span>Muestra hecha por Kalarca · tienda y pedidos inventados</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Quiero uno así →</a></div></div>
+<div class="marco">
+  <div class="lado">
+    <h1>Confirma cada pedido <em>antes de despacharlo</em></h1>
+    <p>El bot le escribe por WhatsApp a cada comprador apenas llena el formulario. Confirma la dirección, corrige errores y detecta a quien ya no lo quiere. Tú solo despachas lo confirmado y te ahorras fletes de devoluciones.</p>
+    <div class="tablero">
+      <div class="tcab"><span>PEDIDOS DE HOY · NATURA CASA</span><span id="hora"></span></div>
+      <div class="cifras">
+        <div class="ok"><b id="n-ok">0</b><small>Confirmados</small></div>
+        <div class="cam"><b id="n-cam">0</b><small>Corrigieron dirección</small></div>
+        <div class="can"><b id="n-can">0</b><small>Cancelaron</small></div>
+        <div><b id="n-esp">0</b><small>Esperando</small></div>
+      </div>
+      <div class="lista" id="lista"></div>
+    </div>
+    <div class="ahorro" id="ahorro"></div>
+  </div>
+
+  <section class="tel" aria-label="Conversación de confirmación">
+    <div class="top"><div class="av" aria-hidden="true">N</div><div><b>Natura Casa</b><small id="sub">en línea</small></div></div>
+    <div class="yo-soy">Tú eres Laura, que acaba de pedir la licuadora. Toca las respuestas.</div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="opciones" id="ops"></div>
+  </section>
+</div>
+
+<script>
+  const PEDIDOS = [
+    ["Carlos M.", "Cali", "ok"], ["Diana R.", "Pereira", "ok"], ["Andrés P.", "Neiva", "cam"], ["Sofía L.", "Montería", "ok"],
+    ["Mateo C.", "Ibagué", "ok"], ["Valentina S.", "Villavicencio", "ok"], ["Julián T.", "Pasto", "can"], ["Camila H.", "Barranquilla", "cam"],
+    ["Felipe O.", "Armenia", "ok"], ["Paola V.", "Cúcuta", "ok"], ["Natalia B.", "Santa Marta", "ok"], ["Laura G.", "Bucaramanga", "esp"],
+  ];
+  const ETQ = { ok: ["CONFIRMADO", "e-ok"], cam: ["DIRECCIÓN CORREGIDA", "e-cam"], can: ["CANCELÓ · NO SE DESPACHA", "e-can"], esp: ["ESPERANDO RESPUESTA", "e-esp"] };
+  const FLETE = 15000; let n = {};
+  const ahora = () => new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+  function tablero() {
+    n = { ok: 0, cam: 0, can: 0, esp: 0 }; PEDIDOS.forEach(p => n[p[2]]++);
+    document.getElementById("lista").innerHTML = PEDIDOS.slice().reverse().map(([q, c, e]) =>
+      `<div class="fila"><b>${q}</b><small>Licuadora Brisa · ${c}</small><span class="est ${ETQ[e][1]}">${ETQ[e][0]}</span></div>`).join("");
+    for (const k in n) document.getElementById("n-" + k).textContent = n[k];
+    document.getElementById("hora").textContent = ahora();
+    document.getElementById("ahorro").innerHTML = `Hoy el bot evitó <b>${n.can} despacho${n.can === 1 ? "" : "s"} perdido${n.can === 1 ? "" : "s"}</b> y corrigió <b>${n.cam} dirección${n.cam === 1 ? "" : "es"}</b>. Son unos <b>$${((n.can + n.cam) * FLETE).toLocaleString("es-CO")}</b> en fletes de devolución que no pagas.`;
+  }
+  function laura(e) { PEDIDOS.find(x => x[0] === "Laura G.")[2] = e; tablero(); }
+
+  const chat = document.getElementById("chat"), ops = document.getElementById("ops"), sub = document.getElementById("sub");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
+  function msg(quien, txt) { const m = document.createElement("div"); m.className = "m " + quien; m.textContent = txt;
+    const t = document.createElement("i"); t.textContent = ahora(); m.append(t); chat.append(m); m.scrollIntoView({ block: "nearest" }); }
+  async function bot(txt) {
+    ops.innerHTML = ""; const e = document.createElement("div"); e.className = "escribe"; e.innerHTML = "<b></b><b></b><b></b>";
+    chat.append(e); sub.textContent = "escribiendo…"; await espera(900); e.remove(); sub.textContent = "en línea"; msg("bot", txt);
+  }
+  function opciones(lista) {
+    ops.innerHTML = "";
+    lista.forEach(([t, fn, cls]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (cls) b.className = cls;
+      b.onclick = async () => { msg("yo", t); await fn(); }; ops.append(b); });
+  }
+  const DIR = "Calle 45 # 27-10, barrio Cabecera, Bucaramanga";
+  async function inicio() {
+    chat.innerHTML = ""; laura("esp");
+    await bot(`¡Hola, Laura! 👋 Soy el asistente de Natura Casa.\nRecibimos tu pedido:\n• 1 Licuadora portátil Brisa\n• Total: $89.900, pagas al recibir\n• Dirección: ${DIR}\n\n¿Confirmamos el envío?`);
+    opciones([["✅ Sí, confirmo", confirmar], ["✏️ Cambiar dirección", cambiar], ["❌ Ya no lo quiero", cancelar]]);
+  }
+  async function confirmar() {
+    if (PEDIDOS.find(x => x[0] === "Laura G.")[2] !== "cam") laura("ok");
+    await bot("¡Listo, Laura! ✅ Tu pedido sale hoy.\nTe llegará en 3 a 5 días hábiles. Ten listos $89.900 en efectivo para el transportador.\n\nTe enviaremos la guía por aquí para que hagas seguimiento. 📦");
+    fin();
+  }
+  async function cambiar() {
+    await bot("Claro. ¿Cuál es la dirección correcta? Incluye barrio y alguna referencia.");
+    opciones([["Carrera 33 # 48-15, apto 302, Cabecera", async () => { laura("cam");
+      await bot("Perfecto, actualicé la dirección:\nCarrera 33 # 48-15, apto 302, Cabecera, Bucaramanga.\n¿Confirmamos el envío?");
+      opciones([["✅ Sí, confirmo", confirmar], ["❌ Ya no lo quiero", cancelar]]); }]]);
+  }
+  async function cancelar() {
+    await bot("Entiendo. ¿Nos cuentas por qué? Nos ayuda a mejorar.");
+    opciones([["Lo encontré más barato", motivo], ["Pedí por error", motivo], ["Ya no lo necesito", motivo]]);
+  }
+  async function motivo() {
+    laura("can");
+    await bot("Gracias por avisarnos, Laura. Cancelamos el pedido y no se despacha. 🙌\nSi cambias de opinión, escríbenos por aquí.");
+    fin();
+  }
+  function fin() { opciones([["↺ Probar otra respuesta", inicio, "otra"]]); }
+
+  tablero(); inicio();
+</script>
+</body>
+</html>
