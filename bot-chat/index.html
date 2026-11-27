@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra: bot que toma pedidos</title>
+<!-- MUESTRA: conversación de ejemplo con un bot para un negocio ficticio. -->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter", system-ui, sans-serif; background:#efe7dc; min-height:100vh; }
+  .top { display:flex; align-items:center; gap:12px; background:#1f6f54; color:#fff; padding:14px 16px; }
+  .av { width:40px; height:40px; border-radius:50%; background:#f4c430; display:grid; place-items:center; font-size:22px; }
+  .top b { display:block; font-size:16px; } .top small { opacity:.85; font-size:12px; }
+  .chat { padding:14px 12px 30px; display:flex; flex-direction:column; gap:8px; }
+  .m { max-width:82%; min-width:92px; padding:9px 12px 18px; border-radius:12px; font-size:14.5px; line-height:1.38; position:relative; box-shadow:0 1px 1px rgba(0,0,0,.08); white-space:pre-line; }
+  .m i { position:absolute; right:9px; bottom:4px; font-size:10.5px; color:#7a8a86; font-style:normal; }
+  .yo { align-self:flex-end; background:#d6f5c6; border-top-right-radius:3px; }
+  .bot { align-self:flex-start; background:#fff; border-top-left-radius:3px; }
+  .botones { align-self:flex-start; display:flex; flex-wrap:wrap; gap:6px; max-width:86%; }
+  .botones span { background:#fff; color:#1f6f54; font-weight:700; font-size:13.5px; padding:8px 12px; border-radius:99px; border:1px solid #cfe3da; }
+  .dia { align-self:center; background:#fff7; font-size:12px; color:#556; padding:4px 10px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="av">🍕</div><div><b>Pizzería Don Leo</b><small>Responde al instante · asistente automático</small></div></div>
+<div class="chat">
+  <div class="dia">Hoy · 9:42 p. m.</div>
+  <div class="m yo">Hola, ¿todavía hay servicio? 🙏<i>9:42 p. m.</i></div>
+  <div class="m bot">¡Hola! 👋 Sí, atendemos hasta las 11:00 p. m.
+¿Qué quieres hacer?<i>9:42 p. m.</i></div>
+  <div class="botones"><span>🍕 Ver menú</span><span>🛵 Hacer pedido</span><span>📍 Ubicación</span></div>
+  <div class="m yo">Hacer pedido<i>9:42 p. m.</i></div>
+  <div class="m bot">Perfecto. Elige tu pizza:
+1. Hawaiana mediana — $32.000
+2. Pollo y champiñones — $35.000
+3. Mitad y mitad — $36.000<i>9:42 p. m.</i></div>
+  <div class="m yo">2<i>9:43 p. m.</i></div>
+  <div class="m bot">Anotado: 1 pizza de pollo y champiñones 🍕
+¿A qué dirección te la llevamos?<i>9:43 p. m.</i></div>
+  <div class="m yo">Barrio Centro, calle 5 # 8-20<i>9:43 p. m.</i></div>
+  <div class="m bot">✅ Pedido listo
+• Pollo y champiñones: $35.000
+• Domicilio: $3.000
+Total: $38.000
+
+Llega en unos 35 minutos. ¿Pagas en efectivo o por Nequi?<i>9:43 p. m.</i></div>
+  <div class="botones"><span>💵 Efectivo</span><span>📲 Nequi</span></div>
+</div>
+</body>
+</html>

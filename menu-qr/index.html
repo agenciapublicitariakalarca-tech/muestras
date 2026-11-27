@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sazón Tolimense · Menú</title>
+<!-- MUESTRA: negocio inventado, para enseñar cómo queda un menú QR. -->
+<style>
+  :root { --rojo:#b42318; --crema:#fff8ef; --tinta:#1d1a17; --gris:#6b6158; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter", system-ui, sans-serif; background:var(--crema); color:var(--tinta); }
+  header { background:var(--rojo); color:#fff; padding:28px 20px 22px; }
+  header h1 { font-size:28px; letter-spacing:-.5px; }
+  header p { opacity:.9; margin-top:4px; font-size:14px; }
+  .estado { display:inline-block; margin-top:12px; background:#fff; color:var(--rojo); font-weight:700; font-size:12px; padding:5px 10px; border-radius:99px; }
+  nav { position:sticky; top:0; background:var(--crema); display:flex; gap:8px; overflow-x:auto; padding:12px 16px; border-bottom:1px solid #eadfd2; }
+  nav a { flex:none; text-decoration:none; color:var(--tinta); background:#fff; border:1px solid #eadfd2; padding:8px 14px; border-radius:99px; font-size:14px; font-weight:600; }
+  nav a.activo { background:var(--tinta); color:#fff; border-color:var(--tinta); }
+  section { padding:18px 16px 4px; }
+  h2 { font-size:18px; margin-bottom:10px; }
+  .plato { display:flex; gap:12px; background:#fff; border-radius:14px; padding:12px; margin-bottom:10px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .foto { flex:none; width:76px; height:76px; border-radius:10px; display:grid; place-items:center; font-size:38px; background:#fde9d7; }
+  .plato h3 { font-size:16px; }
+  .plato p { color:var(--gris); font-size:13px; margin:3px 0 6px; line-height:1.35; }
+  .precio { font-weight:800; color:var(--rojo); }
+  .agotado { opacity:.45; }
+  .agotado .precio::after { content:" · Agotado hoy"; color:var(--gris); font-weight:600; }
+  footer { text-align:center; color:var(--gris); font-size:12px; padding:20px 16px 90px; }
+  .pedir { position:fixed; left:16px; right:16px; bottom:16px; background:#1f8f4e; color:#fff; text-align:center; text-decoration:none; font-weight:800; padding:15px; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sazón Tolimense</h1>
+  <p>Comida típica del Tolima · Almuerzos y desayunos</p>
+  <span class="estado">● Abierto · hasta las 4:00 p. m.</span>
+</header>
+<nav>
+  <a class="activo" href="#desayunos">Desayunos</a>
+  <a href="#almuerzos">Almuerzos</a>
+  <a href="#tipicos">Típicos</a>
+  <a href="#bebidas">Bebidas</a>
+</nav>
+
+<section id="desayunos">
+  <h2>Desayunos</h2>
+  <div class="plato"><div class="foto">🫔</div><div><h3>Tamal tolimense</h3><p>Con arepa y chocolate caliente.</p><span class="precio">$12.000</span></div></div>
+  <div class="plato"><div class="foto">🍳</div><div><h3>Calentado de la casa</h3><p>Arroz, fríjol, huevo, arepa y café.</p><span class="precio">$10.000</span></div></div>
+</section>
+
+<section id="almuerzos">
+  <h2>Almuerzos</h2>
+  <div class="plato"><div class="foto">🍲</div><div><h3>Almuerzo del día</h3><p>Sopa, seco con proteína a elegir, ensalada y jugo.</p><span class="precio">$15.000</span></div></div>
+  <div class="plato"><div class="foto">🍗</div><div><h3>Pollo sudado</h3><p>Con papa criolla, yuca y arroz.</p><span class="precio">$16.000</span></div></div>
+  <div class="plato agotado"><div class="foto">🐟</div><div><h3>Mojarra frita</h3><p>Con patacón, arroz y ensalada.</p><span class="precio">$24.000</span></div></div>
+</section>
+
+<section id="tipicos">
+  <h2>Típicos</h2>
+  <div class="plato"><div class="foto">🐖</div><div><h3>Lechona tolimense</h3><p>Porción con insulso y arepa. Fines de semana.</p><span class="precio">$14.000</span></div></div>
+  <div class="plato"><div class="foto">🥟</div><div><h3>Achiras (paquete)</h3><p>Recién horneadas.</p><span class="precio">$5.000</span></div></div>
+</section>
+
+<section id="bebidas">
+  <h2>Bebidas</h2>
+  <div class="plato"><div class="foto">🥤</div><div><h3>Jugo natural</h3><p>Mora, maracuyá, lulo o guanábana. En agua o en leche.</p><span class="precio">$5.000</span></div></div>
+  <div class="plato"><div class="foto">☕</div><div><h3>Tinto o aromática</h3><p></p><span class="precio">$2.000</span></div></div>
+</section>
+
+<footer>Precios con IVA incluido · Menú de muestra (negocio ficticio)</footer>
+<a class="pedir" href="#">Pedir por WhatsApp</a>
+</body>
+</html>

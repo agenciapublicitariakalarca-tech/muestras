@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería La Cumbre · Materiales y herramientas</title>
+<!-- MUESTRA: negocio inventado, para enseñar cómo queda una página de negocio. -->
+<style>
+  :root { --azul:#12355b; --amarillo:#f5b700; --fondo:#f5f6f8; --tinta:#14171c; --gris:#5b6470; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter", system-ui, sans-serif; color:var(--tinta); background:#fff; }
+  .barra { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:var(--azul); color:#fff; }
+  .logo { font-weight:800; font-size:18px; } .logo span { color:var(--amarillo); }
+  .barra a { color:var(--azul); background:var(--amarillo); text-decoration:none; font-weight:700; font-size:13px; padding:8px 12px; border-radius:8px; }
+  .hero { background:linear-gradient(160deg, var(--azul), #1d4f86); color:#fff; padding:40px 20px 46px; }
+  .hero h1 { font-size:32px; line-height:1.1; letter-spacing:-.6px; }
+  .hero p { margin:14px 0 22px; opacity:.9; font-size:16px; line-height:1.45; }
+  .btn { display:inline-block; background:var(--amarillo); color:var(--tinta); font-weight:800; text-decoration:none; padding:14px 20px; border-radius:10px; }
+  .btn.sec { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.6); margin-left:6px; padding:12px 16px; }
+  .btn { padding:14px 16px; font-size:15px; }
+  .datos { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px 20px; background:var(--fondo); }
+  .dato { background:#fff; border-radius:12px; padding:12px; font-size:13px; color:var(--gris); }
+  .dato b { display:block; color:var(--tinta); font-size:15px; margin-bottom:2px; }
+  section { padding:28px 20px 6px; }
+  h2 { font-size:22px; margin-bottom:14px; letter-spacing:-.3px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cat { border:1px solid #e3e6ea; border-radius:14px; padding:16px 14px; }
+  .cat .ico { font-size:30px; } .cat h3 { font-size:15px; margin:8px 0 4px; } .cat p { font-size:13px; color:var(--gris); line-height:1.35; }
+  .resena { background:var(--fondo); border-radius:14px; padding:16px; margin-bottom:10px; font-size:14px; line-height:1.45; }
+  .resena b { display:block; margin-top:8px; font-size:13px; color:var(--gris); }
+  .estrellas { color:var(--amarillo); letter-spacing:2px; }
+  .mapa { height:150px; border-radius:14px; background:repeating-linear-gradient(45deg,#e8ecf1 0 12px,#f2f4f7 12px 24px); display:grid; place-items:center; color:var(--gris); font-weight:600; font-size:14px; }
+  footer { margin-top:28px; background:var(--azul); color:#c9d4e2; padding:22px 20px 90px; font-size:13px; line-height:1.6; }
+  .flotante { position:fixed; right:16px; bottom:16px; background:#1f8f4e; color:#fff; font-weight:800; text-decoration:none; padding:14px 18px; border-radius:99px; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+</style>
+</head>
+<body>
+<div class="barra"><div class="logo">Ferretería <span>La Cumbre</span></div><a href="#">Cotizar</a></div>
+
+<div class="hero">
+  <h1>Todo para tu obra, en un solo lugar</h1>
+  <p>Cemento, hierro, tubería, pintura y herramienta. Cotiza por WhatsApp y te lo llevamos.</p>
+  <a class="btn" href="#">Cotizar por WhatsApp</a><a class="btn sec" href="#">Ver catálogo</a>
+</div>
+
+<div class="datos">
+  <div class="dato"><b>Lun a sáb</b>7:00 a. m. – 6:00 p. m.</div>
+  <div class="dato"><b>Domingo</b>8:00 a. m. – 12:00 m.</div>
+  <div class="dato"><b>Domicilio</b>Gratis desde $200.000</div>
+  <div class="dato"><b>Pagos</b>Efectivo, Nequi y tarjeta</div>
+</div>
+
+<section>
+  <h2>Lo que más buscan</h2>
+  <div class="grid">
+    <div class="cat"><div class="ico">🧱</div><h3>Obra negra</h3><p>Cemento, arena, hierro, bloque y ladrillo.</p></div>
+    <div class="cat"><div class="ico">🚰</div><h3>Plomería</h3><p>Tubería PVC, accesorios, grifería y tanques.</p></div>
+    <div class="cat"><div class="ico">⚡</div><h3>Eléctricos</h3><p>Cable, tomas, breakers y bombillos LED.</p></div>
+    <div class="cat"><div class="ico">🎨</div><h3>Pintura</h3><p>Vinilos, esmaltes, brochas y rodillos.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Lo que dicen los clientes</h2>
+  <div class="resena"><span class="estrellas">★★★★★</span><br>Pedí por WhatsApp a las 9 y a las 11 ya tenía el material en la obra.<b>— Cliente de ejemplo</b></div>
+  <div class="resena"><span class="estrellas">★★★★★</span><br>Buenos precios y te asesoran bien sobre qué comprar.<b>— Cliente de ejemplo</b></div>
+</section>
+
+<section>
+  <h2>Dónde estamos</h2>
+  <div class="mapa">📍 Aquí va el mapa de Google</div>
+</section>
+
+<footer>Ferretería La Cumbre · Calle principal, frente al parque<br>Página de muestra: negocio y reseñas ficticios.</footer>
+<a class="flotante" href="#">💬 WhatsApp</a>
+</body>
+</html>
