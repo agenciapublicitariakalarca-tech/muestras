@@ -2,49 +2,119 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muestra: bot que toma pedidos</title>
-<!-- MUESTRA: conversación de ejemplo con un bot para un negocio ficticio. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzería Don Leo · Bot de pedidos</title>
+<!-- MUESTRA de Kalarca: conversación de ejemplo con un bot de pedidos para un negocio inventado. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
 <style>
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Inter", system-ui, sans-serif; background:#efe7dc; min-height:100vh; }
-  .top { display:flex; align-items:center; gap:12px; background:#1f6f54; color:#fff; padding:14px 16px; }
-  .av { width:40px; height:40px; border-radius:50%; background:#f4c430; display:grid; place-items:center; font-size:22px; }
-  .top b { display:block; font-size:16px; } .top small { opacity:.85; font-size:12px; }
-  .chat { padding:14px 12px 30px; display:flex; flex-direction:column; gap:8px; }
-  .m { max-width:82%; min-width:92px; padding:9px 12px 18px; border-radius:12px; font-size:14.5px; line-height:1.38; position:relative; box-shadow:0 1px 1px rgba(0,0,0,.08); white-space:pre-line; }
-  .m i { position:absolute; right:9px; bottom:4px; font-size:10.5px; color:#7a8a86; font-style:normal; }
-  .yo { align-self:flex-end; background:#d6f5c6; border-top-right-radius:3px; }
-  .bot { align-self:flex-start; background:#fff; border-top-left-radius:3px; }
-  .botones { align-self:flex-start; display:flex; flex-wrap:wrap; gap:6px; max-width:86%; }
-  .botones span { background:#fff; color:#1f6f54; font-weight:700; font-size:13.5px; padding:8px 12px; border-radius:99px; border:1px solid #cfe3da; }
-  .dia { align-self:center; background:#fff7; font-size:12px; color:#556; padding:4px 10px; border-radius:8px; }
+  /* Look único: un chat de pedidos de noche. A la izquierda (en pantalla grande) se explica qué hace el bot. */
+  :root {
+    --fondo: #ece5dd; --barra: #1f6f54; --mio: #d9fdd3; --suyo: #ffffff; --tinta: #111b21; --tenue: #667781; --boton: #1f6f54;
+    --lado: #0f2a21; --lado-t: #d6efe3; --acento: #ffcf4a;
+    --texto: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: var(--texto); color: var(--tinta); background: var(--lado); }
+  .kalarca { background: #08180f; color: var(--lado-t); font-size: 12.5px; }
+  .kalarca div { display: flex; justify-content: space-between; gap: 10px; padding: 7px max(16px, env(safe-area-inset-right, 0px)) 7px max(16px, env(safe-area-inset-left, 0px)); }
+  .kalarca a { color: var(--acento); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .marco { display: grid; min-height: calc(100% - 33px); }
+  @media (min-width: 820px) { .marco { grid-template-columns: 1fr 420px; } }
+  .explica { display: none; color: var(--lado-t); padding: 48px 40px; align-content: center; gap: 18px; }
+  @media (min-width: 820px) { .explica { display: grid; } }
+  .explica h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -1px; max-width: 14ch; }
+  .explica h1 em { font-style: normal; color: var(--acento); }
+  .explica ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 40ch; }
+  .explica li { padding-left: 20px; position: relative; } .explica li::before { content: "✓"; position: absolute; left: 0; color: var(--acento); }
+
+  .tel { display: flex; flex-direction: column; background: var(--fondo); min-height: 100%; }
+  .top { display: flex; align-items: center; gap: 12px; background: var(--barra); color: #fff; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: var(--acento); display: grid; place-items: center; font-size: 21px; }
+  .top b { display: block; font-size: 16px; } .top small { opacity: .85; font-size: 12.5px; }
+  .chat { flex: 1; padding: 14px max(12px, env(safe-area-inset-right, 0px)) 18px max(12px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 7px; }
+  .m { max-width: 84%; min-width: 92px; padding: 8px 11px 18px; border-radius: 10px; font-size: 14.5px; line-height: 1.38; position: relative;
+       box-shadow: 0 1px .5px rgba(11,20,26,.13); white-space: pre-line; }
+  .m i { position: absolute; right: 9px; bottom: 3px; font-size: 10.5px; color: var(--tenue); font-style: normal; }
+  .yo { align-self: flex-end; background: var(--mio); border-top-right-radius: 2px; }
+  .bot { align-self: flex-start; background: var(--suyo); border-top-left-radius: 2px; }
+  .botones { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; max-width: 88%; }
+  .botones span { background: var(--suyo); color: var(--boton); font-weight: 600; font-size: 13.5px; padding: 7px 12px; border-radius: 99px; box-shadow: 0 1px .5px rgba(11,20,26,.13); }
+  .dia { align-self: center; background: rgba(255,255,255,.75); font-size: 12px; color: var(--tenue); padding: 4px 10px; border-radius: 8px; }
+  .escribe { align-self: flex-start; background: var(--suyo); border-radius: 10px; padding: 12px 14px; display: flex; gap: 4px; }
+  .escribe b { width: 7px; height: 7px; border-radius: 50%; background: #9aa6ad; animation: p 1s infinite; }
+  .escribe b:nth-child(2) { animation-delay: .15s; } .escribe b:nth-child(3) { animation-delay: .3s; }
+  @keyframes p { 0%, 60%, 100% { opacity: .3 } 30% { opacity: 1 } }
+  .pie { display: flex; justify-content: center; padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .pie button { font: 600 14px var(--texto); border: 0; border-radius: 99px; padding: 10px 18px; background: var(--boton); color: #fff; cursor: pointer; }
+  .pie button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .escribe b { animation: none; opacity: .7; } }
 </style>
 </head>
 <body>
-<div class="top"><div class="av">🍕</div><div><b>Pizzería Don Leo</b><small>Responde al instante · asistente automático</small></div></div>
-<div class="chat">
-  <div class="dia">Hoy · 9:42 p. m.</div>
-  <div class="m yo">Hola, ¿todavía hay servicio? 🙏<i>9:42 p. m.</i></div>
-  <div class="m bot">¡Hola! 👋 Sí, atendemos hasta las 11:00 p. m.
-¿Qué quieres hacer?<i>9:42 p. m.</i></div>
-  <div class="botones"><span>🍕 Ver menú</span><span>🛵 Hacer pedido</span><span>📍 Ubicación</span></div>
-  <div class="m yo">Hacer pedido<i>9:42 p. m.</i></div>
-  <div class="m bot">Perfecto. Elige tu pizza:
-1. Hawaiana mediana — $32.000
-2. Pollo y champiñones — $35.000
-3. Mitad y mitad — $36.000<i>9:42 p. m.</i></div>
-  <div class="m yo">2<i>9:43 p. m.</i></div>
-  <div class="m bot">Anotado: 1 pizza de pollo y champiñones 🍕
-¿A qué dirección te la llevamos?<i>9:43 p. m.</i></div>
-  <div class="m yo">Barrio Centro, calle 5 # 8-20<i>9:43 p. m.</i></div>
-  <div class="m bot">✅ Pedido listo
-• Pollo y champiñones: $35.000
-• Domicilio: $3.000
-Total: $38.000
-
-Llega en unos 35 minutos. ¿Pagas en efectivo o por Nequi?<i>9:43 p. m.</i></div>
-  <div class="botones"><span>💵 Efectivo</span><span>📲 Nequi</span></div>
+<div class="kalarca"><div><span>Muestra hecha por Kalarca · negocio inventado</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Quiero uno así →</a></div></div>
+<div class="marco">
+  <section class="explica">
+    <h1>Un bot que <em>vende mientras atiendes</em></h1>
+    <ul>
+      <li>Responde al instante, de día o de noche.</li>
+      <li>Muestra el menú y los precios sin que escribas nada.</li>
+      <li>Pregunta la dirección y calcula el total con domicilio.</li>
+      <li>Te deja el pedido listo para confirmar.</li>
+    </ul>
+  </section>
+  <section class="tel" aria-label="Conversación de ejemplo">
+    <div class="top"><div class="av" aria-hidden="true">🍕</div><div><b>Pizzería Don Leo</b><small id="sub">en línea</small></div></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="pie"><button type="button" id="otra">Ver la conversación otra vez</button></div>
+  </section>
 </div>
+
+<script>
+  const GUION = [
+    ["dia", "Hoy"],
+    ["yo", "Hola, ¿todavía hay servicio? 🙏", "9:42 p. m."],
+    ["bot", "¡Hola! 👋 Sí, atendemos hasta las 11:00 p. m.\n¿Qué quieres hacer?", "9:42 p. m."],
+    ["botones", ["🍕 Ver menú", "🛵 Hacer pedido", "📍 Ubicación"]],
+    ["yo", "Hacer pedido", "9:42 p. m."],
+    ["bot", "Perfecto. Elige tu pizza:\n1. Hawaiana mediana — $32.000\n2. Pollo y champiñones — $35.000\n3. Mitad y mitad — $36.000", "9:42 p. m."],
+    ["yo", "2", "9:43 p. m."],
+    ["bot", "Anotado: 1 pizza de pollo y champiñones 🍕\n¿A qué dirección te la llevamos?", "9:43 p. m."],
+    ["yo", "Barrio Centro, calle 5 # 8-20", "9:43 p. m."],
+    ["bot", "✅ Pedido listo\n• Pollo y champiñones: $35.000\n• Domicilio: $3.000\nTotal: $38.000\n\nLlega en unos 35 minutos. ¿Pagas en efectivo o por Nequi?", "9:43 p. m."],
+    ["botones", ["💵 Efectivo", "📲 Nequi"]],
+  ];
+  const chat = document.getElementById("chat"), sub = document.getElementById("sub");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let corrida = 0;
+  function nodo([tipo, a, b]) {
+    const el = document.createElement("div");
+    if (tipo === "dia") { el.className = "dia"; el.textContent = a; }
+    else if (tipo === "botones") { el.className = "botones"; el.innerHTML = a.map(x => `<span>${x}</span>`).join(""); }
+    else { el.className = "m " + tipo; el.textContent = a; const t = document.createElement("i"); t.textContent = b; el.append(t); }
+    return el;
+  }
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  async function reproducir() {
+    const yo = ++corrida; chat.innerHTML = "";
+    if (quieto) { GUION.forEach(p => chat.append(nodo(p))); return; }
+    for (const paso of GUION) {
+      if (yo !== corrida) return;
+      if (paso[0] === "bot") {
+        const e = document.createElement("div"); e.className = "escribe"; e.innerHTML = "<b></b><b></b><b></b>";
+        chat.append(e); sub.textContent = "escribiendo…"; await espera(900); e.remove(); sub.textContent = "en línea";
+      } else await espera(paso[0] === "yo" ? 900 : 250);
+      if (yo !== corrida) return;
+      chat.append(nodo(paso)); chat.lastChild.scrollIntoView({ block: "nearest" });
+    }
+  }
+  // Primer cuadro completo (para vistas previas y quien no espera); luego se reproduce.
+  GUION.forEach(p => chat.append(nodo(p)));
+  setTimeout(reproducir, 1500);
+  document.getElementById("otra").onclick = reproducir;
+</script>
 </body>
 </html>

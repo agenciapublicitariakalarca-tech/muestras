@@ -2,76 +2,137 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferretería La Cumbre · Materiales y herramientas</title>
-<!-- MUESTRA: negocio inventado, para enseñar cómo queda una página de negocio. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferretería La Cumbre</title>
+<!-- MUESTRA de Kalarca: negocio inventado, para enseñar una página de negocio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-  :root { --azul:#12355b; --amarillo:#f5b700; --fondo:#f5f6f8; --tinta:#14171c; --gris:#5b6470; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Inter", system-ui, sans-serif; color:var(--tinta); background:#fff; }
-  .barra { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:var(--azul); color:#fff; }
-  .logo { font-weight:800; font-size:18px; } .logo span { color:var(--amarillo); }
-  .barra a { color:var(--azul); background:var(--amarillo); text-decoration:none; font-weight:700; font-size:13px; padding:8px 12px; border-radius:8px; }
-  .hero { background:linear-gradient(160deg, var(--azul), #1d4f86); color:#fff; padding:40px 20px 46px; }
-  .hero h1 { font-size:32px; line-height:1.1; letter-spacing:-.6px; }
-  .hero p { margin:14px 0 22px; opacity:.9; font-size:16px; line-height:1.45; }
-  .btn { display:inline-block; background:var(--amarillo); color:var(--tinta); font-weight:800; text-decoration:none; padding:14px 20px; border-radius:10px; }
-  .btn.sec { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.6); margin-left:6px; padding:12px 16px; }
-  .btn { padding:14px 16px; font-size:15px; }
-  .datos { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px 20px; background:var(--fondo); }
-  .dato { background:#fff; border-radius:12px; padding:12px; font-size:13px; color:var(--gris); }
-  .dato b { display:block; color:var(--tinta); font-size:15px; margin-bottom:2px; }
-  section { padding:28px 20px 6px; }
-  h2 { font-size:22px; margin-bottom:14px; letter-spacing:-.3px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .cat { border:1px solid #e3e6ea; border-radius:14px; padding:16px 14px; }
-  .cat .ico { font-size:30px; } .cat h3 { font-size:15px; margin:8px 0 4px; } .cat p { font-size:13px; color:var(--gris); line-height:1.35; }
-  .resena { background:var(--fondo); border-radius:14px; padding:16px; margin-bottom:10px; font-size:14px; line-height:1.45; }
-  .resena b { display:block; margin-top:8px; font-size:13px; color:var(--gris); }
-  .estrellas { color:var(--amarillo); letter-spacing:2px; }
-  .mapa { height:150px; border-radius:14px; background:repeating-linear-gradient(45deg,#e8ecf1 0 12px,#f2f4f7 12px 24px); display:grid; place-items:center; color:var(--gris); font-weight:600; font-size:14px; }
-  footer { margin-top:28px; background:var(--azul); color:#c9d4e2; padding:22px 20px 90px; font-size:13px; line-height:1.6; }
-  .flotante { position:fixed; right:16px; bottom:16px; background:#1f8f4e; color:#fff; font-weight:800; text-decoration:none; padding:14px 18px; border-radius:99px; box-shadow:0 6px 18px rgba(0,0,0,.2); }
+  /* Look único (un solo tema, a propósito): amarillo de seguridad, acero y concreto, como una obra. */
+  :root {
+    --seguridad: #ffc400; --acero: #1e2a35; --acero2: #2c3b48; --concreto: #eceae4; --papel: #ffffff; --tinta: #161b20;
+    --tenue: #5c6670; --linea: #d6d3ca; --ok: #1f8a4c; --no: #b3261e;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif; --texto: "Barlow", "Segoe UI", system-ui, sans-serif; --dato: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--concreto); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.45; }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1040px; margin: 0 auto; }
+  .kalarca { background: var(--tinta); color: #cfd6dc; font-size: 12.5px; }
+  .kalarca .gutter { display: flex; justify-content: space-between; gap: 10px; padding-block: 7px; }
+  .kalarca a { color: var(--seguridad); font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  .franja { height: 10px; background: repeating-linear-gradient(-45deg, var(--seguridad) 0 14px, var(--tinta) 14px 28px); }
+  .hero { background: var(--acero); color: #fff; }
+  .hero .gutter { padding-block: 26px 30px; display: grid; gap: 16px; }
+  .marca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+  .marca b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .5px; text-transform: uppercase; }
+  .marca b span { color: var(--seguridad); }
+  .estado { font-family: var(--dato); font-size: 12px; padding: 5px 10px; border-radius: 6px; background: var(--acero2); white-space: nowrap; }
+  .estado.si { color: #8be3ad; } .estado.no { color: #ffb4ab; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 9vw, 64px); line-height: .95; text-transform: uppercase; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--seguridad); }
+  .hero p { margin: 0; color: #c6d0d8; max-width: 46ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; padding: 13px 18px; border-radius: 8px; border: 2px solid var(--seguridad); }
+  .btn.prin { background: var(--seguridad); color: var(--tinta); }
+  .btn.sec { color: #fff; border-color: rgba(255,255,255,.35); }
+
+  .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--linea); border-bottom: 1px solid var(--linea); }
+  .datos div { background: var(--papel); padding: 14px 16px; }
+  .datos small { display: block; font-family: var(--dato); font-size: 11px; letter-spacing: 1px; color: var(--tenue); text-transform: uppercase; }
+  .datos b { font-size: 15.5px; }
+
+  main .gutter { padding-block: 28px 36px; display: grid; gap: 34px; }
+  h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .5px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 14px; height: 14px; background: var(--seguridad); border: 2px solid var(--tinta); }
+  .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .prod { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+  .prod .cat { font-family: var(--dato); font-size: 11px; color: var(--tenue); text-transform: uppercase; letter-spacing: 1px; }
+  .prod b { font-size: 16.5px; line-height: 1.25; }
+  .prod .uni { font-size: 13.5px; color: var(--tenue); }
+  .prod .val { font-family: var(--display); font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .prod .val small { font-family: var(--texto); font-weight: 500; font-size: 13px; color: var(--tenue); }
+
+  .horario { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+  .horario div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+  .horario div:first-child { border-top: 0; }
+  .horario div.hoy { background: #fff6d6; font-weight: 600; }
+  .resenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .resena { background: var(--papel); border-left: 4px solid var(--seguridad); padding: 14px 16px; border-radius: 0 10px 10px 0; }
+  .resena .est { color: #c98a00; letter-spacing: 2px; }
+  .resena p { margin: 6px 0; } .resena small { color: var(--tenue); }
+  .ubica { display: grid; gap: 10px; background: var(--acero); color: #fff; border-radius: 12px; padding: 18px; }
+  .ubica p { margin: 0; color: #c6d0d8; }
+  .dos { display: grid; gap: 34px; } @media (min-width: 760px) { .dos { grid-template-columns: 1fr 1fr; } }
+  .flot { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10;
+          background: var(--ok); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 18px; border-radius: 99px; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+  a:focus-visible { outline: 3px solid var(--seguridad); outline-offset: 2px; }
+  footer { background: var(--tinta); color: #9aa6b1; font-size: 13px; }
+  footer .gutter { padding-block: 18px 86px; }
 </style>
 </head>
 <body>
-<div class="barra"><div class="logo">Ferretería <span>La Cumbre</span></div><a href="#">Cotizar</a></div>
+<div class="kalarca"><div class="gutter"><span>Muestra hecha por Kalarca · negocio inventado</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Quiero una así →</a></div></div>
+<div class="franja" aria-hidden="true"></div>
 
-<div class="hero">
-  <h1>Todo para tu obra, en un solo lugar</h1>
-  <p>Cemento, hierro, tubería, pintura y herramienta. Cotiza por WhatsApp y te lo llevamos.</p>
-  <a class="btn" href="#">Cotizar por WhatsApp</a><a class="btn sec" href="#">Ver catálogo</a>
-</div>
+<section class="hero"><div class="gutter">
+  <div class="marca"><b>Ferretería <span>La Cumbre</span></b><span class="estado" id="estado">—</span></div>
+  <h1>Todo para tu obra, <em>en un solo lugar</em></h1>
+  <p>Cemento, hierro, tubería, eléctricos y pintura. Cotiza por WhatsApp y te lo llevamos a la obra.</p>
+  <div class="acciones"><a class="btn prin" href="#productos">Ver precios de hoy</a><a class="btn sec" href="#" onclick="return false">Cotizar por WhatsApp</a></div>
+</div></section>
 
 <div class="datos">
-  <div class="dato"><b>Lun a sáb</b>7:00 a. m. – 6:00 p. m.</div>
-  <div class="dato"><b>Domingo</b>8:00 a. m. – 12:00 m.</div>
-  <div class="dato"><b>Domicilio</b>Gratis desde $200.000</div>
-  <div class="dato"><b>Pagos</b>Efectivo, Nequi y tarjeta</div>
+  <div><small>Domicilio</small><b>Gratis desde $200.000</b></div>
+  <div><small>Entrega</small><b>El mismo día</b></div>
+  <div><small>Pagos</small><b>Efectivo, Nequi, tarjeta</b></div>
+  <div><small>Asesoría</small><b>Te ayudamos a calcular</b></div>
 </div>
 
-<section>
-  <h2>Lo que más buscan</h2>
-  <div class="grid">
-    <div class="cat"><div class="ico">🧱</div><h3>Obra negra</h3><p>Cemento, arena, hierro, bloque y ladrillo.</p></div>
-    <div class="cat"><div class="ico">🚰</div><h3>Plomería</h3><p>Tubería PVC, accesorios, grifería y tanques.</p></div>
-    <div class="cat"><div class="ico">⚡</div><h3>Eléctricos</h3><p>Cable, tomas, breakers y bombillos LED.</p></div>
-    <div class="cat"><div class="ico">🎨</div><h3>Pintura</h3><p>Vinilos, esmaltes, brochas y rodillos.</p></div>
+<main><div class="gutter">
+  <section id="productos">
+    <h2>Precios de hoy</h2>
+    <div class="productos">
+      <div class="prod"><span class="cat">Obra negra</span><b>Cemento gris de uso general</b><span class="uni">Bulto de 50 kg</span><span class="val">$32.500 <small>/ bulto</small></span></div>
+      <div class="prod"><span class="cat">Obra negra</span><b>Varilla corrugada 3/8″</b><span class="uni">Barra de 6 m</span><span class="val">$21.900 <small>/ barra</small></span></div>
+      <div class="prod"><span class="cat">Obra negra</span><b>Bloque de arcilla N.º 5</b><span class="uni">Unidad</span><span class="val">$1.350 <small>/ und.</small></span></div>
+      <div class="prod"><span class="cat">Plomería</span><b>Tubo PVC sanitario 4″</b><span class="uni">Tramo de 6 m</span><span class="val">$68.000 <small>/ tramo</small></span></div>
+      <div class="prod"><span class="cat">Eléctricos</span><b>Cable THHN calibre 12</b><span class="uni">Rollo de 100 m</span><span class="val">$245.000 <small>/ rollo</small></span></div>
+      <div class="prod"><span class="cat">Pintura</span><b>Vinilo tipo 1 blanco</b><span class="uni">Cuñete de 5 galones</span><span class="val">$189.000 <small>/ cuñete</small></span></div>
+    </div>
+  </section>
+
+  <div class="dos">
+    <section><h2>Horario</h2><div class="horario" id="horario"></div></section>
+    <section><h2>Dónde estamos</h2>
+      <div class="ubica"><b>Calle principal, frente al parque</b><p>Parqueadero para camión y carga. Al llegar, pregunta por el patio de materiales.</p>
+        <a class="btn prin" href="#" onclick="return false">Abrir en Google Maps</a></div></section>
   </div>
-</section>
 
-<section>
-  <h2>Lo que dicen los clientes</h2>
-  <div class="resena"><span class="estrellas">★★★★★</span><br>Pedí por WhatsApp a las 9 y a las 11 ya tenía el material en la obra.<b>— Cliente de ejemplo</b></div>
-  <div class="resena"><span class="estrellas">★★★★★</span><br>Buenos precios y te asesoran bien sobre qué comprar.<b>— Cliente de ejemplo</b></div>
-</section>
+  <section><h2>Lo que dicen los clientes</h2>
+    <div class="resenas">
+      <div class="resena"><span class="est">★★★★★</span><p>Pedí a las 9 por WhatsApp y a las 11 ya tenía el cemento en la obra.</p><small>Reseña de ejemplo</small></div>
+      <div class="resena"><span class="est">★★★★★</span><p>Me ayudaron a calcular cuánto material necesitaba para la plancha. Buenos precios.</p><small>Reseña de ejemplo</small></div>
+      <div class="resena"><span class="est">★★★★☆</span><p>Tienen de todo y el domicilio es rápido.</p><small>Reseña de ejemplo</small></div>
+    </div>
+  </section>
+</div></main>
 
-<section>
-  <h2>Dónde estamos</h2>
-  <div class="mapa">📍 Aquí va el mapa de Google</div>
-</section>
+<footer><div class="gutter">Ferretería La Cumbre · Página de muestra: el negocio, los precios y las reseñas son inventados.</div></footer>
+<a class="flot" href="#" onclick="return false">WhatsApp</a>
 
-<footer>Ferretería La Cumbre · Calle principal, frente al parque<br>Página de muestra: negocio y reseñas ficticios.</footer>
-<a class="flotante" href="#">💬 WhatsApp</a>
+<script>
+  // Horario real: marca el día de hoy y dice si está abierto ahora.
+  const H = [["Domingo", 8, 12], ["Lunes", 7, 18], ["Martes", 7, 18], ["Miércoles", 7, 18], ["Jueves", 7, 18], ["Viernes", 7, 18], ["Sábado", 7, 16]];
+  const f = h => (h % 12 || 12) + ":00 " + (h < 12 ? "a. m." : h === 12 ? "m." : "p. m.");
+  const ahora = new Date(), d = ahora.getDay(), hora = ahora.getHours() + ahora.getMinutes() / 60;
+  document.getElementById("horario").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i =>
+    `<div class="${i === d ? "hoy" : ""}"><span>${H[i][0]}${i === d ? " (hoy)" : ""}</span><span>${f(H[i][1])} – ${f(H[i][2])}</span></div>`).join("");
+  const abierto = hora >= H[d][1] && hora < H[d][2], e = document.getElementById("estado");
+  e.textContent = abierto ? "● Abierto ahora" : "● Cerrado · abre " + (hora < H[d][1] ? "hoy" : "mañana") + " " + f(H[hora < H[d][1] ? d : (d + 1) % 7][1]);
+  e.className = "estado " + (abierto ? "si" : "no");
+</script>
 </body>
 </html>

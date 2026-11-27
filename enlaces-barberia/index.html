@@ -2,59 +2,138 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbería Filo · Todos nuestros enlaces</title>
-<!-- MUESTRA: negocio inventado, para enseñar cómo queda una página de enlaces con QR. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería Filo</title>
+<!-- MUESTRA de Kalarca: negocio inventado, para enseñar una página de enlaces con QR y agenda de citas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;700&display=swap">
 <style>
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Inter", system-ui, sans-serif; color:#f4f1ea; min-height:100vh;
-         background:radial-gradient(circle at 20% 0%, #3a2a1a 0%, transparent 45%), radial-gradient(circle at 100% 30%, #1f2b2a 0%, transparent 40%), #121212; }
-  .caja { max-width:440px; margin:auto; padding:40px 20px 30px; text-align:center; }
-  .logo { width:118px; height:118px; margin:auto; border-radius:50%; display:grid; place-items:center; font-size:54px;
-          background:#1c1c1c; box-shadow:0 0 0 4px #121212, 0 0 0 7px #c8a96a, 0 10px 30px rgba(200,169,106,.25); }
-  h1 { margin-top:22px; font-size:28px; letter-spacing:-.4px; } h1 span { color:#c8a96a; }
-  .lema { color:#b9b3a7; margin-top:8px; font-size:15px; line-height:1.45; }
-  .estado { display:inline-block; margin-top:14px; font-size:12px; font-weight:800; letter-spacing:1px; color:#7ee2a8;
-            border:1px solid #2f6b4b; background:#16271e; padding:6px 12px; border-radius:99px; }
-  .enlaces { margin-top:26px; display:flex; flex-direction:column; gap:12px; }
-  a.e { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; text-align:left;
-        background:#1b1b1b; border:1px solid #2b2b2b; border-radius:16px; padding:14px 16px; }
-  a.e.prin { background:#c8a96a; color:#16120b; border-color:#c8a96a; }
-  .ico { flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-size:22px; background:#262626; }
-  a.e.prin .ico { background:#16120b22; }
-  .tx b { display:block; font-size:16px; } .tx small { color:#a7a194; font-size:13px; } a.e.prin small { color:#3b3122; }
-  .fl { margin-left:auto; opacity:.6; font-size:20px; }
-  .precios { margin-top:22px; background:#1b1b1b; border:1px solid #2b2b2b; border-radius:16px; padding:16px; text-align:left; }
-  .precios h2 { font-size:15px; color:#c8a96a; margin-bottom:8px; letter-spacing:.5px; }
-  .fila { display:flex; justify-content:space-between; font-size:14.5px; padding:6px 0; border-bottom:1px dashed #2f2f2f; }
-  .fila:last-child { border:0; }
-  footer { margin-top:26px; color:#77716a; font-size:12px; }
+  /* Look único (oscuro a propósito): carbón, latón de las tijeras y el rojo del poste de barbero. */
+  :root {
+    --carbon: #131211; --silla: #1d1b19; --cuero: #2a2623; --laton: #d4ad62; --crema: #f2ece2; --tenue: #a99f90; --poste: #c8323a;
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --texto: "Manrope", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--carbon); color: var(--crema); font-family: var(--texto); font-size: 15px; line-height: 1.45; }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 460px; margin: 0 auto; }
+  .kalarca { background: var(--laton); color: var(--carbon); font-size: 12.5px; font-weight: 600; }
+  .kalarca .gutter { display: flex; justify-content: space-between; gap: 10px; padding-block: 7px; }
+  .kalarca a { color: var(--carbon); font-weight: 800; white-space: nowrap; }
+
+  .poste { height: 8px; background: repeating-linear-gradient(-45deg, var(--poste) 0 12px, var(--crema) 12px 24px, #2f5fa8 24px 36px, var(--crema) 36px 48px); }
+  main .gutter { padding-block: 30px 34px; display: grid; gap: 22px; }
+  .cab { text-align: center; display: grid; gap: 6px; justify-items: center; }
+  .sello { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--laton); display: grid; place-items: center;
+           font-family: var(--display); font-weight: 900; font-size: 46px; color: var(--laton); letter-spacing: -1px; }
+  h1 { margin: 6px 0 0; font-family: var(--display); font-weight: 900; font-size: 52px; line-height: .9; letter-spacing: 1px; text-transform: uppercase; }
+  .lema { margin: 0; color: var(--tenue); }
+  .abierto { font-size: 12.5px; font-weight: 700; letter-spacing: 1px; color: #87d9a8; }
+
+  h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--laton); }
+  .citas { background: var(--silla); border: 1px solid var(--cuero); border-radius: 18px; padding: 16px; display: grid; gap: 14px; }
+  .grupo { display: grid; gap: 8px; }
+  .grupo > span { font-size: 12.5px; color: var(--tenue); font-weight: 600; }
+  .op { display: flex; flex-wrap: wrap; gap: 8px; }
+  .op button { font: 600 14px var(--texto); color: var(--crema); background: var(--cuero); border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+  .op button[aria-pressed="true"] { background: var(--laton); color: var(--carbon); }
+  .op button small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+  .op button:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .pedir { font: 800 16px var(--texto); border: 0; border-radius: 14px; padding: 15px; background: var(--laton); color: var(--carbon); cursor: pointer; }
+  .pedir:disabled { background: var(--cuero); color: var(--tenue); cursor: not-allowed; }
+  .vista { white-space: pre-line; background: #1f3b2c; color: #e9f7ee; border-radius: 12px 12px 4px 12px; padding: 12px 14px; font-size: 14px; }
+  .vista small { display: block; margin-top: 8px; color: #9cc7ad; font-size: 12px; }
+
+  .enlaces { display: grid; gap: 10px; }
+  .enlaces a { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: inherit;
+               border: 1px solid var(--cuero); border-radius: 14px; padding: 14px 16px; }
+  .enlaces a:hover { border-color: var(--laton); }
+  .enlaces b { font-weight: 700; } .enlaces small { display: block; color: var(--tenue); font-size: 13px; }
+  .enlaces span.fl { color: var(--laton); }
+  .precios { display: grid; }
+  .precios div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--cuero); font-variant-numeric: tabular-nums; }
+  .precios b { color: var(--laton); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }
+  footer { text-align: center; font-size: 12px; color: var(--tenue); }
 </style>
 </head>
 <body>
-<div class="caja">
-  <div class="logo">💈</div>
-  <h1>Barbería <span>Filo</span></h1>
-  <p class="lema">Cortes, barba y diseño · Con cita o por orden de llegada</p>
-  <span class="estado">● ABIERTO HOY · 9:00 A. M. – 8:00 P. M.</span>
+<div class="kalarca"><div class="gutter"><span>Muestra hecha por Kalarca · negocio inventado</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Quiero una así →</a></div></div>
+<div class="poste" aria-hidden="true"></div>
+<main><div class="gutter">
 
-  <div class="enlaces">
-    <a class="e prin" href="#"><div class="ico">📅</div><div class="tx"><b>Agenda tu cita</b><small>Por WhatsApp, sin esperar turno</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">📸</div><div class="tx"><b>Instagram</b><small>Cortes de la semana</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">🎵</div><div class="tx"><b>TikTok</b><small>Videos del antes y el después</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">📍</div><div class="tx"><b>Cómo llegar</b><small>Abrir en Google Maps</small></div><span class="fl">›</span></a>
-    <a class="e" href="#"><div class="ico">⭐</div><div class="tx"><b>Déjanos tu reseña</b><small>Nos ayuda muchísimo</small></div><span class="fl">›</span></a>
-  </div>
+  <header class="cab">
+    <div class="sello" aria-hidden="true">F</div>
+    <h1>Barbería Filo</h1>
+    <p class="lema">Cortes, barba y diseño · Barrio Centro</p>
+    <span class="abierto">● ABIERTO HOY · 9:00 A. M. – 8:00 P. M.</span>
+  </header>
 
-  <div class="precios">
-    <h2>PRECIOS</h2>
-    <div class="fila"><span>Corte clásico</span><b>$15.000</b></div>
-    <div class="fila"><span>Corte + barba</span><b>$22.000</b></div>
-    <div class="fila"><span>Diseño o líneas</span><b>$5.000</b></div>
-    <div class="fila"><span>Corte niño</span><b>$12.000</b></div>
-  </div>
+  <section>
+    <h2>Agenda tu cita</h2>
+    <div class="citas">
+      <div class="grupo"><span>1. Servicio</span><div class="op" id="servicio"></div></div>
+      <div class="grupo"><span>2. Día</span><div class="op" id="dia"></div></div>
+      <div class="grupo"><span>3. Hora</span><div class="op" id="hora"></div></div>
+      <button class="pedir" id="pedir" type="button" disabled>Elige servicio, día y hora</button>
+      <div class="vista" id="vista" hidden></div>
+    </div>
+  </section>
 
-  <footer>Página de muestra: negocio ficticio · Hecha por Kalarca</footer>
-</div>
+  <section>
+    <h2>Síguenos</h2>
+    <div class="enlaces">
+      <a href="#" onclick="return false"><span><b>Instagram</b><small>Los cortes de la semana</small></span><span class="fl">→</span></a>
+      <a href="#" onclick="return false"><span><b>TikTok</b><small>Antes y después en video</small></span><span class="fl">→</span></a>
+      <a href="#" onclick="return false"><span><b>Cómo llegar</b><small>Abrir en Google Maps</small></span><span class="fl">→</span></a>
+      <a href="#" onclick="return false"><span><b>Déjanos tu reseña</b><small>Nos ayuda muchísimo</small></span><span class="fl">→</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Precios</h2>
+    <div class="precios" id="precios"></div>
+  </section>
+
+  <footer>Página de muestra: la barbería no existe. Los botones de redes no llevan a ninguna parte.</footer>
+</div></main>
+
+<script>
+  const SERV = [["Corte clásico", 15000, "40 min"], ["Corte + barba", 22000, "1 h"], ["Barba", 10000, "25 min"], ["Corte niño", 12000, "30 min"]];
+  const HORAS = ["9:00", "10:00", "11:00", "2:00", "3:00", "4:00", "5:00", "6:00", "7:00"];
+  const OCUPADAS = { 0: ["10:00", "3:00", "6:00"], 1: ["9:00", "11:00", "5:00"], 2: ["2:00", "4:00"] };
+  const peso = n => "$" + n.toLocaleString("es-CO");
+  const sel = { servicio: null, dia: 0, hora: null };
+  const dias = [...Array(3)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i);
+    return i === 0 ? "Hoy" : i === 1 ? "Mañana" : d.toLocaleDateString("es-CO", { weekday: "long" }).replace(/^./, c => c.toUpperCase()); });
+
+  function opciones(id, lista, etiqueta, sub, inhab) {
+    const box = document.getElementById(id); box.innerHTML = "";
+    lista.forEach((v, i) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = etiqueta(v) + (sub ? `<small>${sub(v)}</small>` : "");
+      b.setAttribute("aria-pressed", sel[id] === i); b.disabled = inhab ? inhab(v) : false;
+      b.onclick = () => { sel[id] = i; if (id === "dia") sel.hora = null; pintar(); };
+      box.append(b);
+    });
+  }
+  function pintar() {
+    opciones("servicio", SERV, v => v[0], v => peso(v[1]) + " · " + v[2]);
+    opciones("dia", dias, v => v);
+    opciones("hora", HORAS, v => v + (["9:00", "10:00", "11:00"].includes(v) ? " a. m." : " p. m."), null,
+             v => sel.dia === null || (OCUPADAS[sel.dia] || []).includes(v));
+    const listo = sel.servicio !== null && sel.dia !== null && sel.hora !== null, p = document.getElementById("pedir");
+    p.disabled = !listo; p.textContent = listo ? "Pedir la cita por WhatsApp" : "Elige servicio, día y hora";
+  }
+  document.getElementById("pedir").onclick = () => {
+    const s = SERV[sel.servicio], h = HORAS[sel.hora], v = document.getElementById("vista");
+    v.hidden = false;
+    v.innerHTML = `Hola, Barbería Filo ✂️ Quiero una cita:\n• ${s[0]} (${peso(s[1])})\n• ${dias[sel.dia]} a las ${h}\n¿Me la confirman?<small>En la página real, este botón abre WhatsApp con este mensaje ya escrito.</small>`;
+  };
+  document.getElementById("precios").innerHTML = SERV.map(s => `<div><span>${s[0]}</span><b>${peso(s[1])}</b></div>`).join("");
+  pintar();
+</script>
 </body>
 </html>

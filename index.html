@@ -1,22 +1,67 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalarca · Muestras de trabajo</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalarca · Muestras</title>
+<meta name="description" content="Ejemplos que puedes abrir y tocar: menú QR con pedido, página de enlaces con agenda, página de negocio y bot de WhatsApp.">
 <link rel="icon" href="kalarca.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:#f6f5f2;color:#16151a}
-header{padding:36px 20px 24px;max-width:960px;margin:auto}h1{font-size:30px;letter-spacing:-.5px}header p{color:#5c5a63;margin-top:8px;line-height:1.5}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:0 20px 40px;max-width:960px;margin:auto}
-a.card{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-a.card img{width:100%;height:340px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid #eee}
-.t{padding:14px 16px 18px}.t b{font-size:17px}.t p{color:#5c5a63;font-size:14px;margin-top:4px;line-height:1.4}
-footer{text-align:center;color:#8a8892;font-size:13px;padding:0 20px 30px}
-</style></head><body>
-<header><img src="kalarca.svg" alt="Kalarca" width="64" height="64" style="display:block;margin-bottom:14px"><h1>Kalarca · Muestras</h1><p>Ejemplos de lo que hacemos para negocios de toda Colombia. Los negocios de estas muestras son inventados.</p></header>
-<main>
-<a class="card" href="menu-qr/"><img src="menu-qr/captura.png" alt="Menú QR de muestra"><div class="t"><b>Menú o catálogo QR</b><p>Tus clientes lo abren con la cámara y ven tus productos con fotos y precios.</p></div></a>
-<a class="card" href="pagina-ferreteria/"><img src="pagina-ferreteria/captura.png" alt="Página de negocio de muestra"><div class="t"><b>Página para tu negocio</b><p>Datos, catálogo, reseñas, mapa y botón de WhatsApp.</p></div></a>
-<a class="card" href="bot-chat/"><img src="bot-chat/captura.png" alt="Bot que toma pedidos"><div class="t"><b>Bot que toma pedidos</b><p>Responde al instante y deja el pedido listo para confirmar.</p></div></a>
-<a class="card" href="enlaces-barberia/"><img src="enlaces-barberia/captura.png" alt="Página de enlaces de muestra"><div class="t"><b>Página de enlaces con QR</b><p>Un solo link con WhatsApp, redes, ubicación y precios. Ideal para la bio y el mostrador.</p></div></a>
-</main>
-<footer>Kalarca</footer>
-</body></html>
+  /* Layout: vitrina. Cada muestra es una "pantalla" de celular con lo que el cliente puede tocar en ella. */
+  :root {
+    --suelo: #eef3ec; --papel: #ffffff; --tinta: #0d2a1c; --tenue: #4d6a5a; --bosque: #0f5132; --ladera: #2f8f5b; --lima: #9be15d; --borde: rgba(13,42,28,.12);
+    --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif; --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --dato: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --suelo: #0a1d14; --papel: #10291d; --tinta: #e8f3ea; --tenue: #9dbba8; --bosque: #9be15d; --ladera: #6cc488; --borde: rgba(232,243,234,.12); color-scheme: dark } }
+  :root[data-theme="dark"] { --suelo: #0a1d14; --papel: #10291d; --tinta: #e8f3ea; --tenue: #9dbba8; --bosque: #9be15d; --ladera: #6cc488; --borde: rgba(232,243,234,.12); color-scheme: dark }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--suelo); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.5; }
+  .gutter { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header .gutter { padding-block: 30px 22px; display: grid; gap: 14px; }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .marca img { width: 48px; height: 48px; border-radius: 13px; }
+  .marca b { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -.5px; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(32px, 6vw, 52px); line-height: 1.02; letter-spacing: -1px; max-width: 18ch; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--ladera); }
+  header p { margin: 0; color: var(--tenue); max-width: 60ch; }
+  main .gutter { padding-block: 8px 40px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  a.card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; }
+  a.card:hover { border-color: var(--ladera); }
+  a.card:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+  .pantalla { aspect-ratio: 390 / 600; max-width: 100%; overflow: hidden; background: var(--suelo); border-bottom: 1px solid var(--borde); }
+  .pantalla img { width: 100%; display: block; }
+  .t { padding: 14px 16px 18px; display: grid; gap: 6px; align-content: start; }
+  .t small { font-family: var(--dato); font-size: 11px; letter-spacing: 1.5px; color: var(--ladera); text-transform: uppercase; }
+  .t b { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.15; }
+  .t p { margin: 0; color: var(--tenue); font-size: 14px; }
+  .t .toca { font-size: 13.5px; color: var(--tinta); }
+  .t .toca::before { content: "Pruébalo: "; font-weight: 600; color: var(--ladera); }
+  footer .gutter { padding-block: 0 34px; color: var(--tenue); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  footer a { color: var(--ladera); font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<header><div class="gutter">
+  <a class="marca" href="https://agenciapublicitariakalarca-tech.github.io/"><img src="kalarca.svg" alt=""><b>kalarca</b></a>
+  <h1>Ábrelas y tócalas: <em>así quedaría tu negocio.</em></h1>
+  <p>Cuatro ejemplos funcionando. Los negocios son inventados; el tuyo llevaría tu logo, tus productos y tu WhatsApp.</p>
+</div></header>
+
+<main><div class="gutter">
+  <a class="card" href="menu-qr/"><div class="pantalla"><img src="menu-qr/captura.png" alt="Menú QR de La Sazón de Casa"></div>
+    <div class="t"><small>Menú o catálogo QR</small><b>La Sazón de Casa</b><p>Comida casera con categorías, platos agotados y pedido.</p><span class="toca">toca + en los platos y mira cómo se arma el pedido.</span></div></a>
+  <a class="card" href="enlaces-barberia/"><div class="pantalla"><img src="enlaces-barberia/captura.png" alt="Página de enlaces de Barbería Filo"></div>
+    <div class="t"><small>Página de enlaces con QR</small><b>Barbería Filo</b><p>Todos los links en uno, con precios y agenda de citas.</p><span class="toca">elige servicio, día y hora para pedir una cita.</span></div></a>
+  <a class="card" href="pagina-ferreteria/"><div class="pantalla"><img src="pagina-ferreteria/captura.png" alt="Página de Ferretería La Cumbre"></div>
+    <div class="t"><small>Página para tu negocio</small><b>Ferretería La Cumbre</b><p>Precios del día, horario, ubicación y reseñas.</p><span class="toca">mira si está abierta ahora: el horario es real.</span></div></a>
+  <a class="card" href="bot-chat/"><div class="pantalla"><img src="bot-chat/captura.png" alt="Bot de pedidos de Pizzería Don Leo"></div>
+    <div class="t"><small>Bot de WhatsApp</small><b>Pizzería Don Leo</b><p>Responde, muestra el menú, calcula el total y deja el pedido listo.</p><span class="toca">mira la conversación mientras el bot escribe.</span></div></a>
+</div></main>
+
+<footer><div class="gutter"><span>Muestras de Kalarca · negocios inventados</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Volver a Kalarca →</a></div></footer>
+</body>
+</html>
