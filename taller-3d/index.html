@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller 3D Kalarca</title>
+<!-- MUESTRA de Kalarca: piezas diseñadas por Kalarca (modelos reales) y un formulario de cotización de ejemplo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Look único (un solo tema): cama de impresión oscura con cuadrícula, filamento azul y naranja de boquilla caliente. */
+  :root {
+    --cama: #15181c; --placa: #1d2228; --borde: #2c333b; --texto: #e7ecf1; --tenue: #9aa6b2; --pla: #5a96d2; --boquilla: #ff8a3d; --ok: #6fd39b;
+    --display: "Space Grotesk", system-ui, sans-serif; --t: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--texto); font-family: var(--t); font-size: 15.5px; line-height: 1.5;
+         background: linear-gradient(var(--borde) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, var(--borde) 1px, transparent 1px) 0 0 / 40px 40px, var(--cama); }
+  .g { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .kalarca { background: #0b0d10; color: #b8c3cc; font-size: 12.5px; }
+  .kalarca .g { display: flex; justify-content: space-between; gap: 10px; padding-block: 7px; }
+  .kalarca a { color: var(--boquilla); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  header .g { padding-block: 34px 18px; display: grid; gap: 12px; }
+  .eti { font: 500 12px var(--mono); letter-spacing: 3px; color: var(--boquilla); }
+  h1 { margin: 0; font: 700 clamp(36px, 7vw, 60px)/1 var(--display); letter-spacing: -1.5px; max-width: 16ch; text-wrap: balance; }
+  header p { margin: 0; color: var(--tenue); max-width: 56ch; }
+  h2 { margin: 0 0 14px; font: 500 12.5px var(--mono); letter-spacing: 3px; text-transform: uppercase; color: var(--tenue); }
+  main .g { padding-block: 10px 40px; display: grid; gap: 34px; }
+  .piezas { display: grid; grid-template-columns: 1fr; gap: 14px; } @media (min-width: 560px) { .piezas { grid-template-columns: repeat(2, 1fr); } .piezas .pieza:last-child { grid-column: 1 / -1; } } @media (min-width: 900px) { .piezas { grid-template-columns: repeat(5, 1fr); } .piezas .pieza:last-child { grid-column: auto; } }
+  .pieza { background: var(--placa); border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; display: grid; }
+  .pieza .img { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 14px;
+                background: radial-gradient(circle at 50% 60%, rgba(90,150,210,.18), transparent 65%); }
+  .pieza .img { overflow: hidden; } .pieza img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  .pieza .d { padding: 12px 14px 14px; display: grid; gap: 6px; border-top: 1px solid var(--borde); }
+  .pieza b { font: 700 17px var(--display); }
+  .pieza span { color: var(--tenue); font-size: 13.5px; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .ficha i { font: 500 11.5px var(--mono); font-style: normal; color: var(--pla); background: rgba(90,150,210,.12); border-radius: 6px; padding: 3px 7px; }
+  .pasos { display: grid; gap: 10px; counter-reset: p; }
+  @media (min-width: 720px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
+  .pasos div { counter-increment: p; background: var(--placa); border: 1px solid var(--borde); border-radius: 14px; padding: 14px; font-size: 14px; color: var(--tenue); }
+  .pasos div::before { content: counter(p, decimal-leading-zero); display: block; font: 500 13px var(--mono); color: var(--boquilla); margin-bottom: 6px; }
+  .pasos b { display: block; color: var(--texto); font-size: 15px; margin-bottom: 2px; }
+  form { display: grid; gap: 12px; background: var(--placa); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; max-width: 620px; }
+  label { display: grid; gap: 5px; font-size: 13.5px; font-weight: 600; }
+  input, select, textarea { font: 400 16px var(--t); color: var(--texto); background: var(--cama); border: 1px solid var(--borde); border-radius: 10px; padding: 11px 12px; }
+  textarea { min-height: 80px; resize: vertical; }
+  .fila { display: grid; gap: 12px; } @media (min-width: 520px) { .fila { grid-template-columns: 1fr 1fr; } }
+  .mat { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mat label { display: flex; align-items: center; gap: 6px; font-weight: 500; background: var(--cama); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  .mat input { accent-color: var(--boquilla); }
+  .nota { font-size: 13px; color: var(--tenue); margin: 0; }
+  button { font: 700 16px var(--display); border: 0; border-radius: 12px; padding: 14px; background: var(--boquilla); color: #1a0f05; cursor: pointer; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--boquilla); outline-offset: 2px; }
+  .listo { background: rgba(111,211,155,.1); border: 1px solid rgba(111,211,155,.4); border-radius: 14px; padding: 16px; max-width: 620px; white-space: pre-line; }
+  .listo b { color: var(--ok); }
+  footer .g { padding-block: 0 30px; color: var(--tenue); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="kalarca"><div class="g"><span>Muestra hecha por Kalarca · piezas diseñadas por Kalarca</span><a href="https://agenciapublicitariakalarca-tech.github.io/servicios/diseno-3d/">Ver el servicio →</a></div></div>
+
+<header><div class="g">
+  <span class="eti">TALLER 3D</span>
+  <h1>La pieza que ya no se consigue, hecha a medida</h1>
+  <p>Diseñamos la pieza a partir de la rota o de fotos con medidas, la imprimimos en el material que necesita y la enviamos a cualquier ciudad de Colombia.</p>
+</div></header>
+
+<main><div class="g">
+  <section>
+    <h2>Piezas que hemos diseñado</h2>
+    <div class="piezas">
+      <article class="pieza"><div class="img"><img src="engranaje.png" alt="Engranaje recto de 30 dientes"></div><div class="d"><b>Engranaje recto</b><span>Proyecto escolar: tracción de un robot tortuga.</span><div class="ficha"><i>Ø 33,7 mm</i><i>8 mm de espesor</i></div></div></article>
+      <article class="pieza"><div class="img"><img src="tornillo.png" alt="Tornillo sin fin"></div><div class="d"><b>Tornillo sin fin</b><span>Proyecto escolar: reducción 30:1 con el engranaje.</span><div class="ficha"><i>10 × 12 mm</i></div></div></article>
+      <article class="pieza"><div class="img"><img src="rueda.png" alt="Rueda con rayos"></div><div class="d"><b>Rueda con rayos</b><span>Proyecto escolar: rueda liviana con rayos.</span><div class="ficha"><i>Ø 50 mm</i><i>9 mm de ancho</i></div></div></article>
+      <article class="pieza"><div class="img"><img src="tapa.png" alt="Tapa cónica con agarre texturizado"></div><div class="d"><b>Tapa con agarre</b><span>Tapa cónica con textura de agarre en el borde.</span><div class="ficha"><i>Ø 48,7 mm</i></div></div></article>
+      <article class="pieza"><div class="img"><img src="tubo.png" alt="Tubo texturizado"></div><div class="d"><b>Tubo texturizado</b><span>Pieza cilíndrica con textura en toda la superficie.</span><div class="ficha"><i>Ø 43 × 122 mm</i></div></div></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo trabajamos</h2>
+    <div class="pasos">
+      <div><b>Fotos con medidas</b>Con una regla al lado y para qué se usa.</div>
+      <div><b>Diseño y precio</b>Te mostramos el modelo y te cotizamos.</div>
+      <div><b>Impresión y prueba</b>Revisamos medidas antes de enviar.</div>
+      <div><b>Envío</b>A tu casa, en cualquier ciudad.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cotiza tu pieza</h2>
+    <form id="f" novalidate>
+      <label for="que">¿Qué pieza necesitas?<input id="que" placeholder="Engranaje de licuadora, perilla de estufa…"></label>
+      <div class="fila">
+        <label for="tam">Tamaño aproximado<select id="tam"><option>Cabe en la mano (menos de 5 cm)</option><option>Mediana (5 a 12 cm)</option><option>Grande (más de 12 cm)</option></select></label>
+        <label for="ciu">Ciudad de envío<input id="ciu" placeholder="Pasto"></label>
+      </div>
+      <div><span style="font-size:13.5px;font-weight:600">¿Cómo se usa?</span>
+        <div class="mat" role="radiogroup">
+          <label><input type="radio" name="uso" value="PLA" checked> Uso normal</label>
+          <label><input type="radio" name="uso" value="PETG"> Aguanta fuerza o agua</label>
+          <label><input type="radio" name="uso" value="ABS"> Aguanta calor</label>
+        </div></div>
+      <label for="det">Detalles<textarea id="det" placeholder="Medidas, cuántas unidades, si tienes la pieza rota…"></textarea></label>
+      <p class="nota">En el taller real, aquí adjuntas las fotos y te respondemos por WhatsApp con el precio.</p>
+      <button type="submit">Pedir cotización</button>
+    </form>
+    <div class="listo" id="listo" hidden></div>
+  </section>
+</div></main>
+<footer><div class="g">Kalarca · Las piezas son diseños reales de Kalarca; el formulario es de muestra y no envía nada.</div></footer>
+
+<script>
+  document.getElementById("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const que = document.getElementById("que").value.trim() || "tu pieza";
+    const uso = document.querySelector('input[name="uso"]:checked').value;
+    const ciu = document.getElementById("ciu").value.trim() || "tu ciudad";
+    const l = document.getElementById("listo");
+    l.innerHTML = `<b>¡Recibido!</b>\nPieza: ${que.replace(/[<>&]/g, "")}\nMaterial sugerido: ${uso}\nEnvío a: ${ciu.replace(/[<>&]/g, "")}\n\nEn el taller real te escribiríamos por WhatsApp con el diseño y el precio.`;
+    l.hidden = false; l.scrollIntoView({ block: "nearest" });
+  });
+</script>
+</body>
+</html>

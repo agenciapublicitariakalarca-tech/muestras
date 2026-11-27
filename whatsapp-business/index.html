@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucía Accesorios · WhatsApp Business</title>
+<!-- MUESTRA de Kalarca: así queda un WhatsApp Business bien montado (perfil, catálogo, bienvenida, respuestas rápidas). Negocio inventado; diseño genérico. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
+<style>
+  :root { --verde: #1f6f54; --chat: #ece5dd; --mio: #d9fdd3; --suyo: #ffffff; --tinta: #111b21; --tenue: #667781; --linea: #e6e9eb; --hoja: #ffffff; --rosa: #e0567a;
+          --f: "Inter Tight", "Segoe UI", system-ui, sans-serif; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d8dadc; color: var(--tinta); font-family: var(--f); font-size: 15px; line-height: 1.42; }
+  .kalarca { background: #0f5132; color: #d3e6da; font-size: 12.5px; }
+  .kalarca div { max-width: 460px; margin: 0 auto; display: flex; justify-content: space-between; gap: 10px; padding: 7px max(16px, env(safe-area-inset-right, 0px)) 7px max(16px, env(safe-area-inset-left, 0px)); }
+  .kalarca a { color: #9be15d; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .tel { max-width: 460px; margin: 0 auto; background: var(--hoja); min-height: calc(100vh - 33px); display: flex; flex-direction: column; }
+  .top { background: var(--verde); color: #fff; padding: 12px 14px 0; }
+  .top .id { display: flex; align-items: center; gap: 12px; }
+  .av { width: 42px; height: 42px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; font-weight: 800; }
+  .top b { display: block; font-size: 16px; } .top small { opacity: .85; font-size: 12.5px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+  .tabs button { font: 600 14px var(--f); color: rgba(255,255,255,.75); background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 4px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: #fff; border-color: #fff; }
+  .tabs button:focus-visible, .rr button:focus-visible, .prod:focus-visible { outline: 3px solid #9be15d; outline-offset: 2px; }
+  .panel { flex: 1; }
+  /* Perfil */
+  .perfil { padding: 18px 16px; display: grid; gap: 14px; }
+  .cab { display: grid; justify-items: center; gap: 6px; text-align: center; }
+  .cab .av { width: 92px; height: 92px; font-size: 34px; }
+  .cab h1 { margin: 6px 0 0; font-size: 22px; } .cab span { color: var(--tenue); }
+  .lineas { display: grid; border-top: 1px solid var(--linea); }
+  .lineas > div { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+  .lineas small { color: var(--tenue); display: block; }
+  .ok { color: #188038; font-weight: 600; }
+  /* Catálogo */
+  .cat { padding: 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .prod { display: grid; gap: 6px; border: 1px solid var(--linea); border-radius: 14px; padding: 10px; background: var(--hoja); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .prod .foto { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; font-size: 46px; }
+  .prod b { font-size: 14.5px; } .prod span { color: var(--tenue); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  /* Chat */
+  .chat { background: var(--chat); display: flex; flex-direction: column; min-height: 100%; }
+  .msgs { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+  .m { max-width: 86%; padding: 8px 11px 18px; border-radius: 10px; font-size: 14px; position: relative; box-shadow: 0 1px .5px rgba(11,20,26,.13); white-space: pre-line; }
+  .m i { position: absolute; right: 9px; bottom: 3px; font-size: 10.5px; color: var(--tenue); font-style: normal; }
+  .yo { align-self: flex-end; background: var(--mio); } .bot { align-self: flex-start; background: var(--suyo); }
+  .etq { align-self: flex-start; font-size: 11.5px; font-weight: 600; color: var(--verde); background: #e3f3ec; border-radius: 6px; padding: 2px 7px; }
+  .rr { padding: 10px 12px 14px; background: #f5f1ec; border-top: 1px solid #d6cfc6; display: grid; gap: 8px; }
+  .rr small { color: var(--tenue); font-size: 12.5px; }
+  .rr div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rr button { font: 600 13.5px var(--f); color: var(--verde); background: #fff; border: 1px solid #cfe3da; border-radius: 99px; padding: 7px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="kalarca"><div><span>Muestra hecha por Kalarca · negocio inventado</span><a href="https://agenciapublicitariakalarca-tech.github.io/servicios/whatsapp-business/">Ver el servicio →</a></div></div>
+<div class="tel">
+  <div class="top">
+    <div class="id"><div class="av" aria-hidden="true">LA</div><div><b>Lucía Accesorios</b><small>Cuenta de empresa</small></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-perfil" aria-selected="true" aria-controls="panel">Perfil</button>
+      <button role="tab" id="t-cat" aria-selected="false" aria-controls="panel">Catálogo</button>
+      <button role="tab" id="t-chat" aria-selected="false" aria-controls="panel">Chat</button>
+    </div>
+  </div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+</div>
+
+<script>
+  const PROD = [["💍", "Anillo ajustable plateado", "$18.000", "#f3e8ff"], ["📿", "Collar de perlas sintéticas", "$32.000", "#fdecef"],
+                ["👜", "Bolso cruzado pequeño", "$75.000", "#fff3dc"], ["🕶️", "Gafas de sol con estuche", "$45.000", "#e7f4ff"],
+                ["⌚", "Reloj análogo de correa", "$69.000", "#eef7e9"], ["🎀", "Set de moños para el cabello", "$12.000", "#fde8f1"]];
+  const hora = () => new Date().toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit" });
+  const RR = {
+    "/precios": "💰 Nuestros precios van desde $12.000. Mira todo en el catálogo, en la pestaña Catálogo de este chat. ¿Qué te gustó?",
+    "/envios": "🚚 Enviamos a toda Colombia. Llega en 2 a 5 días hábiles y puedes pagar al recibir. En la ciudad, domicilio el mismo día.",
+    "/pagos": "📲 Recibimos Nequi, transferencia o efectivo al recibir. Te enviamos los datos cuando confirmes tu pedido.",
+    "/horario": "🕑 Atendemos de lunes a sábado, de 9:00 a. m. a 7:00 p. m. Fuera de ese horario respondemos al día siguiente.",
+  };
+  const panel = document.getElementById("panel");
+  const vistas = {
+    perfil: () => `<div class="perfil"><div class="cab"><div class="av" aria-hidden="true">LA</div><h1>Lucía Accesorios</h1><span>Accesorios y bisutería · envíos a toda Colombia</span></div>
+      <div class="lineas">
+        <div><span>🏷️</span><div>Tienda de accesorios<small>Categoría</small></div></div>
+        <div><span>🕑</span><div><span class="ok">Abierto</span> · Lun a sáb, 9:00 a. m. – 7:00 p. m.<small>Horario</small></div></div>
+        <div><span>📍</span><div>Envíos a toda Colombia, pago al recibir<small>Dirección</small></div></div>
+        <div><span>✉️</span><div>Mensaje de bienvenida activado<small>Responde solo cuando alguien escribe por primera vez</small></div></div>
+        <div><span>⚡</span><div>4 respuestas rápidas<small>/precios · /envios · /pagos · /horario</small></div></div>
+      </div></div>`,
+    cat: () => `<div class="cat">${PROD.map(([i, n, p, c]) => `<button class="prod" type="button" data-n="${n}" data-p="${p}"><div class="foto" style="background:${c}">${i}</div><b>${n}</b><span>${p}</span></button>`).join("")}</div>`,
+    chat: () => `<div class="chat"><div class="msgs" id="msgs"></div><div class="rr"><small>Toca una respuesta rápida, como haría la dueña:</small><div>${Object.keys(RR).map(k => `<button type="button" data-k="${k}">${k}</button>`).join("")}</div></div></div>`,
+  };
+  function msg(c, t) { const m = document.createElement("div"); m.className = "m " + c; m.textContent = t; const i = document.createElement("i"); i.textContent = hora(); m.append(i);
+    const box = document.getElementById("msgs"); box.append(m); m.scrollIntoView({ block: "nearest" }); }
+  function abrir(k, producto) {
+    ["perfil", "cat", "chat"].forEach(x => document.getElementById("t-" + x).setAttribute("aria-selected", x === k));
+    panel.innerHTML = vistas[k]();
+    if (k === "cat") panel.querySelectorAll(".prod").forEach(b => b.onclick = () => abrir("chat", [b.dataset.n, b.dataset.p]));
+    if (k === "chat") {
+      msg("yo", producto ? `Hola, me interesa: ${producto[0]} (${producto[1]})` : "Hola, buenas tardes");
+      const e = document.createElement("span"); e.className = "etq"; e.textContent = "Mensaje de bienvenida automático"; document.getElementById("msgs").append(e);
+      msg("bot", "¡Hola! 💖 Gracias por escribir a Lucía Accesorios.\nMira nuestro catálogo aquí mismo y cuéntanos qué te gustó. Te respondemos en pocos minutos.");
+      panel.querySelectorAll(".rr button").forEach(b => b.onclick = () => msg("bot", RR[b.dataset.k]));
+    }
+  }
+  document.getElementById("t-perfil").onclick = () => abrir("perfil");
+  document.getElementById("t-cat").onclick = () => abrir("cat");
+  document.getElementById("t-chat").onclick = () => abrir("chat");
+  abrir("perfil");
+</script>
+</body>
+</html>
