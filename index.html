@@ -45,16 +45,25 @@
   main > .gutter + .gutter { padding-top: 0; }
   footer .gutter { padding-block: 0 34px; color: var(--tenue); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
   footer a { color: var(--ladera); font-weight: 600; text-decoration: none; }
+  .card.real { border: 2px solid var(--ladera); }
+  .sello { justify-self: start; font-family: var(--dato); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; background: var(--lima); color: #0b2a19; padding: 4px 9px; border-radius: 99px; font-weight: 700; }
+  .sello::before { content: "● "; color: #0f5132; }
 </style>
 </head>
 <body>
 <header><div class="gutter">
   <a class="marca" href="https://agenciapublicitariakalarca-tech.github.io/"><img src="kalarca.svg" alt=""><b>kalarca</b></a>
   <h1>Ábrelas y tócalas: <em>así quedaría tu negocio.</em></h1>
-  <p>Diez ejemplos funcionando. Los negocios son inventados; el tuyo llevaría tu logo, tus productos y tu WhatsApp.</p>
+  <p>Primero, una página que ya usa un cliente real. Después, diez ejemplos funcionando con negocios inventados: el tuyo llevaría tu logo, tus productos y tu WhatsApp.</p>
 </div></header>
 
 <main><div class="gutter">
+  <h2 class="sec">Ya en uso <span>· cliente real</span></h2>
+  <a class="card real" href="https://agenciapublicitariakalarca-tech.github.io/clientes/chaparral-travel/"><div class="pantalla"><img src="clientes/chaparral-travel.png" alt="Página QR de Chaparral Travel"></div>
+    <div class="t"><span class="sello">Cliente real</span><small>Página QR · turismo de aventura</small><b>Chaparral Travel</b><p>Planes con galerías de fotos, reservas armadas por WhatsApp, redes y QR con su logo.</p><span class="toca">arma un plan y mira cómo llega el mensaje listo a WhatsApp.</span></div></a>
+</div>
+<div class="gutter"><h2 class="sec">Muestras <span>· negocios inventados</span></h2></div>
+<div class="gutter">
   <a class="card" href="menu-qr/"><div class="pantalla"><img src="menu-qr/captura.png" alt="Menú QR de La Sazón de Casa"></div>
     <div class="t"><small>Menú o catálogo QR</small><b>La Sazón de Casa</b><p>Comida casera con categorías, platos agotados y pedido.</p><span class="toca">toca + en los platos y mira cómo se arma el pedido.</span></div></a>
   <a class="card" href="enlaces-barberia/"><div class="pantalla"><img src="enlaces-barberia/captura.png" alt="Página de enlaces de Barbería Filo"></div>
@@ -80,6 +89,6 @@
     <div class="t"><small>Bot de confirmación</small><b>Confirma antes de despachar</b><p>Confirma dirección, corrige errores y detecta cancelaciones. Con tablero de pedidos.</p><span class="toca">haz de compradora: confirma, cambia la dirección o cancela.</span></div></a>
 </div></main>
 
-<footer><div class="gutter"><span>Muestras de Kalarca · negocios inventados</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Volver a Kalarca →</a></div></footer>
+<footer><div class="gutter"><span>Muestras de Kalarca · negocios inventados, salvo el cliente real marcado</span><a href="https://agenciapublicitariakalarca-tech.github.io/">Volver a Kalarca →</a></div></footer>
 </body>
 </html>
