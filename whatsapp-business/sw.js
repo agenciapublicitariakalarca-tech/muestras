@@ -1,5 +1,5 @@
 /* Lucía: funciona como app y sin señal. Al cambiar archivos, subir VERSION (hacer-app.py --version). */
-const VERSION = 'lucía-v1';
+const VERSION = 'lucía-v2';
 const ARCHIVOS = ["./", "apple-touch-icon.png", "como-app.js", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "index.html", "manifest.webmanifest"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(ARCHIVOS.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
